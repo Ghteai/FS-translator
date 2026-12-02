@@ -53,7 +53,9 @@ button:disabled{cursor:not-allowed}
 .recent .sub{display:flex;align-items:center;gap:6px;font-size:12px;color:#9FB2D3}
 .dot{width:7px;height:7px;border-radius:50%;background:#7C8BA5;flex:none}
 .dot.done{background:#3DDC97}.dot.flag{background:var(--amber-dot)}.dot.error,.dot.cancelled{background:#FF7A6E}.dot.running{background:var(--pacific)}
-.local{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-md);background:rgba(255,255,255,.07);font-size:12.5px;line-height:1.45}
+.local{margin-top:auto;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-md);background:rgba(255,255,255,.07);font-size:12.5px;line-height:1.45}
+.local b{display:block;font-weight:600;color:#fff;font-size:12.5px}
+.local span{display:block;margin-top:2px;color:#9FB2D3;font-size:12px}
 .local::before{content:"";width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--pacific);box-shadow:0 0 0 4px rgba(0,184,245,.22);flex:none}
 
 .main{padding:36px clamp(18px,4vw,56px) 64px;background:
@@ -171,6 +173,24 @@ dd{margin:0;font-weight:600}
 .termhint{display:block;margin-top:6px;font-size:12px;color:var(--faint)}
 .empty{color:var(--muted);text-align:center;padding:36px}
 
+/* ---------- preview + collapsible sections -------------------------------------- */
+.preview-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.preview-head h3{margin:0 8px 0 0}
+.preview-head a{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--cobalt);text-decoration:none}
+.preview-head a:hover{text-decoration:underline}
+.frame{display:block;width:100%;height:min(78vh,1100px);border:0;border-radius:var(--r-md);background:#E9EDF4}
+.fold{margin-top:20px;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.fold>summary{display:flex;align-items:center;gap:12px;padding:20px 28px;cursor:pointer;list-style:none;border-radius:var(--r-lg)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0}
+.fold>summary .hint{margin-left:auto}
+.fold>summary::after{content:"";width:9px;height:9px;margin:0 4px 4px 6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.fold>summary:hover{background:#FAFBFD}
+.fold>.fold-body{padding:0 28px 28px}
+.fold .grid2 .card{box-shadow:none;border:1px solid var(--line)}
+.flag-count{color:var(--amber);font-weight:600}
+
 @media (max-width:980px){
   .shell{grid-template-columns:1fr}
   .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:16px}
@@ -213,7 +233,7 @@ dd{margin:0;font-weight:600}
       </div>
       <nav class="recent" id="recent"></nav>
     </div>
-    <div class="local">Translated on this machine with a local model. No text leaves it.</div>
+    <div class="local"><div><b>On-premise processing</b><span>Documents are processed on internal infrastructure and are not shared with external services.</span></div></div>
   </aside>
 
   <main class="main">
@@ -304,20 +324,40 @@ dd{margin:0;font-weight:600}
           <div class="stats" id="stats"></div>
         </div>
 
-        <div class="grid2" style="margin-top:20px">
-          <div class="card">
-            <h3>Document</h3>
-            <dl id="context"></dl>
+        <div class="card" style="margin-top:20px">
+          <div class="preview-head">
+            <h3>Preview</h3>
+            <div class="seg" role="tablist" id="previewTabs">
+              <button class="on" data-doc="ar">Arabic</button>
+              <button data-doc="en">English original</button>
+            </div>
+            <a id="previewOpen" target="_blank" rel="noopener">Open in a new tab ↗</a>
           </div>
-          <div class="card">
-            <h3>Terms fixed for this document</h3>
-            <div class="terms"><table><thead><tr><th>English</th><th>Arabic</th><th>Source</th></tr></thead><tbody id="terms"></tbody></table></div>
-          </div>
+          <!-- sandbox with no permissions: the preview page runs no scripts -->
+          <iframe class="frame" id="previewFrame" sandbox title="Document preview"></iframe>
+          <div class="hint" style="margin-top:10px">A quick view for checking text and formatting. Pages break only where the document has page breaks, so open the .docx in Word for the exact page layout.</div>
         </div>
 
-        <div class="card" style="margin-top:20px">
+        <details class="fold">
+          <summary><h3>Document details &amp; terms</h3><span class="hint" id="foldTerms"></span></summary>
+          <div class="fold-body">
+            <div class="grid2">
+              <div class="card">
+                <h3>Document</h3>
+                <dl id="context"></dl>
+              </div>
+              <div class="card">
+                <h3>Terms fixed for this document</h3>
+                <div class="terms"><table><thead><tr><th>English</th><th>Arabic</th><th>Source</th></tr></thead><tbody id="terms"></tbody></table></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="fold">
+          <summary><h3>Passages</h3><span class="hint" id="foldPassages"></span></summary>
+          <div class="fold-body">
           <div class="toolbar">
-            <h3 style="margin:0 8px 0 0">Passages</h3>
             <div class="seg" role="tablist">
               <button class="tab" data-f="flagged">Flagged <span class="n" id="nFlagged"></span></button>
               <button class="tab on" data-f="translated">Translated <span class="n" id="nTranslated"></span></button>
@@ -327,7 +367,8 @@ dd{margin:0;font-weight:600}
             <input type="search" id="search" class="pill-input" placeholder="Search English or Arabic">
           </div>
           <div class="pairs" id="rows"></div>
-        </div>
+          </div>
+        </details>
       </section>
 
     </div>
@@ -488,8 +529,23 @@ function show(job) {
   $("nFlagged").textContent = items.filter(i => i.issues.length).length;
   $("nTranslated").textContent = items.filter(i => i.translatable && i.target).length;
   $("nSkipped").textContent = items.filter(i => !i.translatable).length;
+  const flagged = items.filter(i => i.issues.length).length;
+  $("foldTerms").textContent = `${terms.length} fixed term${terms.length === 1 ? "" : "s"}`;
+  $("foldPassages").innerHTML = `${items.filter(i => i.translatable && i.target).length} translated`
+    + (flagged ? `, <span class="flag-count">${flagged} flagged for review</span>` : "");
+  document.querySelectorAll(".fold").forEach(d => d.open = false);
+  showPreview("ar");
   render();
 }
+
+// ---- preview ----
+function showPreview(doc) {
+  document.querySelectorAll("#previewTabs button").forEach(b => b.classList.toggle("on", b.dataset.doc === doc));
+  const url = `/api/jobs/${jobId}/preview?doc=${doc}`;
+  $("previewFrame").src = url;
+  $("previewOpen").href = url;
+}
+document.querySelectorAll("#previewTabs button").forEach(b => b.onclick = () => showPreview(b.dataset.doc));
 
 $("download").onclick = async () => {
   $("resError").textContent = "";

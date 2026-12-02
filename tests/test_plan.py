@@ -47,6 +47,12 @@ class PlanTest(unittest.TestCase):
         got = pieces("3. <b1>Leases</b1> – At commencement, a lease liability is recognised.")
         self.assertEqual([t for t, tr in got if tr], ["Leases", "At commencement, a lease liability is recognised."])
 
+    def test_section_number_inside_a_bold_run_in_heading(self):
+        # Qatar FS note 3: the number sits inside the heading's bold run.
+        self.assertEqual(pieces("<b1>3. Income tax and legal reserve.</b1> Tax is charged at 10%."), [
+            ("<b1>", False), ("⟦N1⟧. ", False), ("Income tax and legal reserve.", True),
+            ("</b1> ", False), ("Tax is charged at ⟦N2⟧.", True)])
+
     def test_sub_locked_keeps_only_its_placeholders(self):
         lk = lock("<b1>Leases</b1> – paid ⟦N9⟧ on 31 December 2025".replace("⟦N9⟧", "1,000"))
         tail = plan(lk)[-1].text
@@ -103,6 +109,37 @@ class PipelineFixTest(unittest.TestCase):
         p = self.by_source["Total assets"]
         self.assertEqual(p.issues, [])
         self.assertNotIn("<b1>", p.target)
+
+
+
+class NumberDroppingClient:
+    """Worst case: every answer loses all its numbers, also on the retry."""
+    model = "scripted"
+
+    def chat(self, messages, *, json_mode=False, max_tokens=1024):
+        if json_mode:
+            return "{}"
+        user = messages[-3]["content"] if "Write the corrected" in messages[-1]["content"] else messages[-1]["content"]
+        text = user.split("Translate:\n", 1)[1]
+        text = re.sub(r"⟦[ND]\d+⟧", "", text)
+        return re.sub(r"[A-Za-z]+", "س", text)
+
+
+class NoNumberLostTest(unittest.TestCase):
+    def test_every_number_reaches_the_output_and_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sample = make_sample.build(Path(tmp) / "sample.docx")
+            report = translate_docx(sample, Path(tmp) / "o.docx", LLMTranslator(NumberDroppingClient()))
+        checked = 0
+        for p in report.passages:
+            if not p.target or not p.placeholders or not lock(p.source).needs_model:
+                continue
+            for value in lock(p.source).arabic.values():
+                self.assertIn(value, p.target, p.source)
+            if any(k for k in p.placeholders if not p.source.lstrip("<b1>").startswith(p.placeholders[k])):
+                self.assertTrue(any("put back" in i for i in p.issues), (p.source, p.issues))
+            checked += 1
+        self.assertGreater(checked, 0)
 
 
 if __name__ == "__main__":

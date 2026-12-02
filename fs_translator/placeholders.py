@@ -167,3 +167,97 @@ def restore(translated: str, locked: Locked, *, arabic: bool = True) -> tuple[st
         elif n > 1:
             issues.append(f"'{source}' appears {n} times (once in source)")
     return text, issues
+
+
+# --- last line of defence: no number is lost, invented or doubled in the output ----
+
+_STRAY = re.compile(r"⟦[^⟦⟧]{0,6}⟧?|⟧")
+_LEADING_TAGS = re.compile(r"^\s*(?:<[a-z]+\d+>\s*)*")
+_TRAILING = re.compile(r"[\s.:;,،؛]*(?:</[a-z]+\d+>[\s.:;,،؛]*)*$")
+_NO_SPACE_BEFORE = set(".,:;)]،؛%")
+
+
+def repair(translated: str, locked: Locked) -> tuple[str, list[str]]:
+    """Make the model's answer carry every placeholder exactly once.
+
+    Runs after the retry, so it only fires when the model failed twice:
+    - an invented placeholder (not in the source) is removed;
+    - a placeholder written more than once keeps its first occurrence;
+    - a damaged placeholder bracket is removed;
+    - a missing placeholder is put back by position: at the start or end if it was
+      there in the source, else next to the placeholder that preceded (or followed)
+      it in the source, else at the same relative word position.
+    Every repair is returned as an issue, so the passage is flagged for review.
+    """
+    notes: list[str] = []
+    seen: set[str] = set()
+
+    def keep_once(m: re.Match) -> str:
+        key = f"⟦{m.group(1)}{m.group(2)}⟧"
+        if key not in locked.values:
+            notes.append(f"the model added a number that is not in the English ({key}); removed")
+            return ""
+        if key in seen:
+            notes.append(f"'{locked.values[key]}' appeared more than once in the translation; "
+                         "the extra one was removed, check the sentence")
+            return ""
+        seen.add(key)
+        return key                          # normalised form, e.g. "⟦ N1 ⟧" -> "⟦N1⟧"
+
+    text = _PLACEHOLDER_RE.sub(keep_once, translated)
+
+    # Damaged brackets ("⟦N1", "N1⟧"): protect the valid placeholders, drop the rest.
+    parts = _PLACEHOLDER_RE.split(text)       # [text, kind, num, text, kind, num, ...]
+    rebuilt = []
+    for i in range(0, len(parts), 3):
+        rebuilt.append(_STRAY.sub("", parts[i]))
+        if i + 2 < len(parts):
+            rebuilt.append(f"⟦{parts[i + 1]}{parts[i + 2]}⟧")
+    if "".join(rebuilt) != text:
+        notes.append("a damaged number placeholder was removed")
+    text = "".join(rebuilt)
+
+    source = locked.text
+    order = [f"⟦{k}{n}⟧" for k, n in _PLACEHOLDER_RE.findall(source)]
+    for key in order:
+        if key in text:
+            continue
+        text = _insert(text, key, source, order)
+        kind = "date" if key.startswith("⟦D") else "number"
+        notes.append(f"{kind} '{locked.values[key]}' was missing from the model's translation and was put "
+                     "back by position; check where it sits")
+    return re.sub(r"[ \t]{2,}", " ", text), notes
+
+
+def _insert(text: str, key: str, source: str, order: list[str]) -> str:
+    idx = source.index(key)
+    before = TAG_SPLIT.sub("", source[:idx])
+    after = TAG_SPLIT.sub("", source[idx + len(key):])
+
+    if not before.strip():                                    # number led the source
+        pos = _LEADING_TAGS.match(text).end()
+        return _put(text, pos, key)
+    if not after.strip(" .:;,"):                              # number ended the source
+        pos = _TRAILING.search(text).start()
+        return _put(text, pos, key)
+
+    i = order.index(key)
+    for prev in reversed(order[:i]):                          # anchor on a neighbour
+        if prev in text:
+            return _put(text, text.index(prev) + len(prev), key)
+    for nxt in order[i + 1:]:
+        if nxt in text:
+            return _put(text, text.index(nxt), key)
+
+    # Same relative word position.
+    ratio = len(before.split()) / max(len((before + " " + after).split()), 1)
+    gaps = [m.start() for m in re.finditer(r" (?![^<]*>)", text)]
+    pos = gaps[round(ratio * (len(gaps) - 1))] if gaps else len(text)
+    return _put(text, pos, key)
+
+
+def _put(text: str, pos: int, key: str) -> str:
+    left, right = text[:pos], text[pos:]
+    pre = "" if not left or left[-1] in " (\n" or left.endswith(">") else " "
+    post = "" if not right or right[0] in _NO_SPACE_BEFORE or right[0] == " " else " "
+    return f"{left}{pre}{key}{post}{right}"

@@ -11,9 +11,9 @@ from .checks import output_problems, stray_brackets
 from .clean import clean_part
 from .context import DocContext
 from .package import DocxPackage
-from .placeholders import Locked, lock, restore
+from .placeholders import Locked, lock, repair, restore
 from .plan import plan, sub_locked, tags_in
-from .rtl import apply_rtl_numbering, apply_rtl_part, apply_rtl_styles
+from .rtl import apply_rtl_numbering, apply_rtl_part, apply_rtl_styles, theme_fonts
 from .segment import Passage, extract_passages
 from .terms import TermTable
 from .translators.base import Translator
@@ -165,6 +165,10 @@ def translate_docx(
             if progress:
                 progress(done, total, p, time.perf_counter() - t0)
 
+        # Last line of defence: every number of the source ends up exactly once in
+        # the output (the retry already ran); any repair flags the passage.
+        raw, repairs = repair(raw, locked)
+        p.issues.extend(repairs)
         p.target, issues = restore(raw, locked, arabic=arabic)
         p.issues.extend(issues)
         if arabic:
@@ -180,11 +184,13 @@ def translate_docx(
     # 4. Right-to-left.
     if rtl:
         rtl_stats: dict[str, int] = {}
+        theme_part = next((n for n in pkg.names() if n.startswith("word/theme/") and n.endswith(".xml")), None)
+        theme = theme_fonts(pkg.xml(theme_part) if theme_part else None)
         for part in pkg.text_parts():
-            for k, v in apply_rtl_part(pkg.xml(part)).items():
+            for k, v in apply_rtl_part(pkg.xml(part), theme).items():
                 rtl_stats[k] = rtl_stats.get(k, 0) + v
         if pkg.has("word/styles.xml"):
-            rtl_stats.update(apply_rtl_styles(pkg.xml("word/styles.xml")))
+            rtl_stats.update(apply_rtl_styles(pkg.xml("word/styles.xml"), theme))
         if pkg.has("word/numbering.xml"):
             rtl_stats.update(apply_rtl_numbering(pkg.xml("word/numbering.xml")))
         report.rtl = rtl_stats

@@ -2,13 +2,15 @@ import unittest
 
 from fs_translator.clean import clean_part
 from fs_translator.ooxml import ensure_child, w
-from fs_translator.rtl import apply_rtl_part, apply_rtl_run
+from lxml import etree
+
+from fs_translator.rtl import apply_rtl_part, apply_rtl_run, apply_rtl_styles
 from fs_translator.segment import extract_passages
 from fs_translator.textrules import is_translatable
 from fs_translator.validate import order_problems
 from fs_translator.writeback import TagError, apply_translation, parse_tagged
 
-from helpers import body, child_names, texts
+from helpers import W_NS, body, child_names, texts
 
 
 class SchemaOrderTest(unittest.TestCase):
@@ -151,9 +153,40 @@ class RtlTest(unittest.TestCase):
         rpr = root.find(".//" + w("rPr"))
         self.assertEqual(child_names(rpr), ["rFonts", "b", "bCs", "sz", "szCs", "rtl", "lang"])
         fonts = rpr.find(w("rFonts"))
-        self.assertEqual(fonts.get(w("cs")), "Arial")
+        self.assertEqual(fonts.get(w("cs")), "Calibri")        # Arabic keeps the source font
         self.assertIsNone(fonts.get(w("cstheme")))
         self.assertEqual(rpr.find(w("szCs")).get(w("val")), "22")
+
+    def test_theme_font_resolved_and_inherited_font_kept(self):
+        root = body('<w:p><w:r><w:rPr><w:rFonts w:asciiTheme="majorHAnsi" w:hAnsiTheme="majorHAnsi" '
+                    'w:cstheme="majorBidi"/></w:rPr><w:t>ربح</w:t></w:r>'
+                    '<w:r><w:rPr><w:rFonts w:cs="Times New Roman"/><w:sz w:val="18"/><w:szCs w:val="24"/>'
+                    '</w:rPr><w:t>نص</w:t></w:r></w:p>')
+        r1, r2 = root.findall(".//" + w("r"))
+        theme = {"major": "Cambria", "minor": "Calibri"}
+        apply_rtl_run(r1, theme)
+        apply_rtl_run(r2, theme)
+        f1 = r1.find(f"{w('rPr')}/{w('rFonts')}")
+        self.assertEqual(f1.get(w("cs")), "Cambria")
+        self.assertIsNone(f1.get(w("cstheme")))
+        # no Latin font on the run: drop its own cs font so it inherits the style's (mirrored) one
+        rpr2 = r2.find(w("rPr"))
+        self.assertIsNone(rpr2.find(w("rFonts")))
+        self.assertEqual(rpr2.find(w("szCs")).get(w("val")), "18")
+
+    def test_styles_mirror_their_own_fonts(self):
+        styles = etree.fromstring(
+            f'<w:styles xmlns:w="{W_NS}"><w:docDefaults><w:rPrDefault><w:rPr>'
+            '<w:rFonts w:asciiTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>'
+            '<w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>'
+            '<w:style w:type="paragraph" w:styleId="H"><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>'
+            '<w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>')
+        apply_rtl_styles(styles, {"major": "Cambria", "minor": "Calibri"})
+        fonts = styles.findall(".//" + w("rFonts"))
+        self.assertEqual([f.get(w("cs")) for f in fonts], ["Calibri", "Georgia"])
+        h = styles.find(f"{w('style')}/{w('rPr')}")
+        self.assertEqual(child_names(h), ["rFonts", "b", "bCs", "sz", "szCs"])
+        self.assertEqual(order_problems(styles), [])
 
     def test_number_cells_stay_ltr_and_table_mirrors(self):
         root = body('<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr><w:tr>'
@@ -170,6 +203,44 @@ class RtlTest(unittest.TestCase):
         # right-aligned Arabic cell heading stays physically right (jc flips in bidi)
         self.assertEqual(paras[2].find(f"{w('pPr')}/{w('jc')}").get(w("val")), "left")
         self.assertEqual(order_problems(root), [])
+
+
+class PreviewTest(unittest.TestCase):
+    def _docx(self, body_xml: str, styles: str = "") -> str:
+        import os, tempfile, zipfile
+        fd, path = tempfile.mkstemp(suffix=".docx")
+        os.close(fd)
+        self.addCleanup(os.remove, path)
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("word/document.xml", f'<w:document xmlns:w="{W_NS}"><w:body>{body_xml}</w:body></w:document>')
+            if styles:
+                z.writestr("word/styles.xml", f'<w:styles xmlns:w="{W_NS}">{styles}</w:styles>')
+        return path
+
+    def test_arabic_runs_use_complex_script_font_and_size(self):
+        from fs_translator.preview import render_docx_html
+        path = self._docx(
+            '<w:p><w:pPr><w:bidi/><w:jc w:val="left"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:cs="Tahoma"/>'
+            '<w:sz w:val="20"/><w:szCs w:val="28"/><w:bCs/><w:rtl/></w:rPr><w:t>ربح &lt;b&gt;</w:t></w:r></w:p>',
+            '<w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="18"/></w:rPr></w:rPrDefault></w:docDefaults>')
+        out = render_docx_html(path)
+        self.assertIn('dir="rtl"', out)
+        self.assertIn("font-family:'Tahoma';font-size:14pt;font-weight:bold", out)
+        self.assertIn("ربح &lt;b&gt;", out)                    # text is escaped
+
+    def test_table_merges_and_lists(self):
+        from fs_translator.preview import render_docx_html
+        tc = lambda extra, text: f'<w:tc><w:tcPr>{extra}</w:tcPr><w:p><w:r><w:t>{text}</w:t></w:r></w:p></w:tc>'
+        path = self._docx(
+            '<w:tbl><w:tblPr><w:bidiVisual/></w:tblPr><w:tblGrid><w:gridCol w:w="2000"/><w:gridCol w:w="2000"/></w:tblGrid>'
+            f'<w:tr>{tc("<w:vMerge w:val=\"restart\"/>", "A")}{tc("", "B")}</w:tr>'
+            f'<w:tr>{tc("<w:vMerge/>", "")}{tc("", "C")}</w:tr>'
+            f'<w:tr>{tc("<w:gridSpan w:val=\"2\"/>", "D")}</w:tr></w:tbl>')
+        out = render_docx_html(path)
+        self.assertIn('<table dir="rtl"', out)
+        self.assertIn('rowspan="2"', out)
+        self.assertIn('colspan="2"', out)
+        self.assertEqual(out.count("<td"), 4)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,11 @@
 """Turn a translated document right-to-left.
 
 - paragraphs: w:bidi (table-cell paragraphs without Arabic, e.g. number columns, are left alone)
-- runs containing Arabic: w:rtl, complex-script font, w:lang/@w:bidi, and the
-  complex-script twins of bold/italic/size (Word formats Arabic with bCs/iCs/szCs)
+- runs containing Arabic: w:rtl, w:lang/@w:bidi, and the complex-script twins of
+  font/bold/italic/size (Word formats Arabic with rFonts@cs, bCs, iCs, szCs, not
+  with the Latin ones, so without this Arabic text ignores the source formatting)
+- the complex-script font is the source's own Latin font at the same level (run,
+  style, defaults), theme fonts resolved to their names; FS_CS_FONT overrides it
 - tables: w:bidiVisual (mirrors column order); floating table position mirrored
 - frames (w:framePr) and section (w:sectPr/w:bidi) mirrored
 - styles.xml: same complex-script mirroring on every style
@@ -17,6 +20,7 @@ from .config import CS_FONT
 from .ooxml import ensure_child, ensure_props, has_arabic, in_table, is_w, w
 
 BIDI_LANG = "ar-SA"
+_A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 
 _MIRROR_PAIRS = (("b", "bCs"), ("i", "iCs"), ("sz", "szCs"))
 _SWAP_LR = {"left": "right", "right": "left"}
@@ -28,7 +32,7 @@ _NUMFMT_MAP = {
 }
 
 
-def apply_rtl_part(root: etree._Element) -> dict:
+def apply_rtl_part(root: etree._Element, theme: dict[str, str] | None = None) -> dict:
     stats = {"paragraphs": 0, "runs": 0, "tables": 0, "frames": 0, "sections": 0}
 
     for p in root.iter(w("p")):
@@ -48,7 +52,7 @@ def apply_rtl_part(root: etree._Element) -> dict:
 
     for r in root.iter(w("r")):
         if has_arabic("".join(t.text or "" for t in r.findall(w("t")))):
-            apply_rtl_run(r)
+            apply_rtl_run(r, theme)
             stats["runs"] += 1
 
     for tbl in root.iter(w("tbl")):
@@ -65,19 +69,18 @@ def apply_rtl_part(root: etree._Element) -> dict:
     return stats
 
 
-def apply_rtl_run(run) -> None:
+def apply_rtl_run(run, theme: dict[str, str] | None = None) -> None:
     rpr = ensure_props(run, "rPr")
-    fonts = ensure_child(rpr, "rFonts")
-    fonts.set(w("cs"), CS_FONT)
-    fonts.attrib.pop(w("cstheme"), None)
-    mirror_cs(rpr)
+    mirror_cs(rpr, theme)
     ensure_child(rpr, "rtl")
     lang = ensure_child(rpr, "lang")
     lang.set(w("bidi"), BIDI_LANG)
 
 
-def mirror_cs(rpr) -> None:
-    """Make bCs/iCs/szCs equal b/i/sz (present with the same value, or absent)."""
+def mirror_cs(rpr, theme: dict[str, str] | None = None) -> None:
+    """Make the complex-script font and bCs/iCs/szCs equal the Latin font and b/i/sz
+    at this level (present with the same value, or absent so they inherit)."""
+    mirror_cs_font(rpr, theme)
     for src_name, dst_name in _MIRROR_PAIRS:
         src = rpr.find(w(src_name))
         dst = rpr.find(w(dst_name))
@@ -90,19 +93,57 @@ def mirror_cs(rpr) -> None:
         dst.attrib.update(src.attrib)
 
 
-def apply_rtl_styles(root: etree._Element) -> dict:
+def mirror_cs_font(rpr, theme: dict[str, str] | None = None) -> None:
+    """rFonts@cs := the Latin font set at this level. A level that sets no Latin
+    font gets no cs font either, so it inherits the one mirrored further up the
+    style chain; Arabic text then shows in the same font as the English did."""
+    fonts = rpr.find(w("rFonts"))
+    if CS_FONT:
+        fonts = fonts if fonts is not None else ensure_child(rpr, "rFonts", "rPr")
+        fonts.set(w("cs"), CS_FONT)
+        fonts.attrib.pop(w("cstheme"), None)
+        return
+    if fonts is None:
+        return
+    latin = _latin_font(fonts, theme or {})
+    fonts.attrib.pop(w("cstheme"), None)
+    if latin:
+        fonts.set(w("cs"), latin)
+    else:
+        fonts.attrib.pop(w("cs"), None)
+        if not fonts.attrib and len(fonts) == 0:
+            rpr.remove(fonts)
+
+
+def _latin_font(fonts, theme: dict[str, str]) -> str | None:
+    for attr in ("ascii", "hAnsi"):
+        if fonts.get(w(attr)):
+            return fonts.get(w(attr))
+    for attr in ("asciiTheme", "hAnsiTheme"):
+        slot = fonts.get(w(attr))
+        if slot:
+            return theme.get("major" if slot.startswith("major") else "minor")
+    return None
+
+
+def theme_fonts(theme_root: etree._Element | None) -> dict[str, str]:
+    """{'major': 'Calibri Light', 'minor': 'Calibri'} from a theme part's Latin fonts."""
+    out: dict[str, str] = {}
+    if theme_root is None:
+        return out
+    for kind in ("major", "minor"):
+        latin = theme_root.find(f".//{{{_A_NS}}}{kind}Font/{{{_A_NS}}}latin")
+        if latin is not None and latin.get("typeface"):
+            out[kind] = latin.get("typeface")
+    return out
+
+
+def apply_rtl_styles(root: etree._Element, theme: dict[str, str] | None = None) -> dict:
     stats = {"styles": 0}
     for rpr in root.iter(w("rPr")):
-        mirror_cs(rpr)
-    for fonts in root.iter(w("rFonts")):
-        if fonts.get(w("cs")) is not None or fonts.get(w("cstheme")) is not None:
-            fonts.set(w("cs"), CS_FONT)
-            fonts.attrib.pop(w("cstheme"), None)
+        mirror_cs(rpr, theme)
 
     defaults_rpr = _doc_defaults_rpr(root)
-    fonts = ensure_child(defaults_rpr, "rFonts")
-    fonts.set(w("cs"), CS_FONT)
-    fonts.attrib.pop(w("cstheme"), None)
     lang = ensure_child(defaults_rpr, "lang")
     lang.set(w("bidi"), BIDI_LANG)
 

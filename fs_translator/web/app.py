@@ -26,6 +26,7 @@ from fastapi.staticfiles import StaticFiles
 from ..config import FS_MODEL, FS_TERMS_VARIANT, OLLAMA_URL
 from ..glossary import VARIANTS, load_glossary
 from ..pipeline import translate_docx
+from ..preview import render_docx_html
 from ..translators import PseudoArabicTranslator
 
 FAKE = "pseudo-arabic"
@@ -225,6 +226,26 @@ def download(job_id: str):
         media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         filename=job.output.name,
     )
+
+
+# The preview is shown in a sandboxed iframe: no scripts, only inline styles and embedded images.
+_PREVIEW_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'"
+
+
+@app.get("/api/jobs/{job_id}/preview", response_class=HTMLResponse)
+def preview(job_id: str, doc: str = "ar"):
+    """The Arabic result (doc=ar) or the uploaded original (doc=en) as an HTML page."""
+    job = _get(job_id)
+    if doc == "en":
+        path = WORK_DIR / job.id / "input.docx"
+    else:
+        if job.state != "done" or not job.output:
+            raise HTTPException(409, "The translation is not finished.")
+        path = job.output
+    if not path.exists():
+        raise HTTPException(404, "The file is no longer on this machine.")
+    title = job.filename if doc == "en" else path.name
+    return HTMLResponse(render_docx_html(path, title), headers={"Content-Security-Policy": _PREVIEW_CSP})
 
 
 def _get(job_id: str) -> Job:
