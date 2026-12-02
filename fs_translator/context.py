@@ -1,14 +1,23 @@
-"""Document context pass: one model call over the start of the document.
+"""Document context pass: one short model call over the start of the document.
 
-Extracts entity name (EN/AR), period, industry, framework, currency and the key
-terms with their chosen Arabic. Every passage prompt includes the summary, and
-the key terms become the document's fixed terms.
+Extracts the entity name (English and Arabic), period, industry, framework and
+currency. Every passage prompt includes them as a summary.
+
+The Arabic name is kept for the report only, never sent to the translation
+prompts or fixed as a term: small models misspell it ("فلسون" for Falcon) or
+return just the legal form ("ذ.م.م"), and the translator copied it everywhere.
+Without it the translator names the company correctly, and learned labels keep
+the name consistent.
+
+Recurring financial terms are not asked for: the standard glossary covers them,
+and asking for them made this call several times slower (long Arabic answers)
+while the terms small models returned were unusable (Arabic in both fields).
 """
 from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .checks import clean_arabic_term
 from .ooxml import has_arabic
@@ -16,8 +25,11 @@ from .prompts import context_messages, summary_text
 from .segment import Passage
 from .writeback import strip_tags
 
-MAX_TERM_WORDS = 6
-CONTEXT_CHARS = 6000          # ~1,500 tokens of English: fits a 4k context with room for the answer
+# The cover page and the first statement hold all six facts. ~2,500 characters is
+# ~600 tokens of English, which keeps the call short on a CPU.
+CONTEXT_CHARS = 2500
+MAX_ANSWER_TOKENS = 300
+_FIELDS = ("entity_en", "entity_ar", "period_en", "industry", "framework", "currency")
 
 
 @dataclass
@@ -28,17 +40,15 @@ class DocContext:
     industry: str = ""
     framework: str = ""
     currency: str = ""
-    key_terms: list[tuple[str, str]] = field(default_factory=list)
-    raw: str = ""                 # model answer, kept for the report
+    raw: str = ""                 # model answer, kept for diagnosis
     error: str = ""
 
     def as_dict(self) -> dict:
-        return {
-            "entity_en": self.entity_en, "entity_ar": self.entity_ar, "period_en": self.period_en,
-            "industry": self.industry, "framework": self.framework, "currency": self.currency,
-            "key_terms": [{"en": en, "ar": ar} for en, ar in self.key_terms],
-            "error": self.error,
-        }
+        data = {k: getattr(self, k) for k in _FIELDS}
+        data["error"] = self.error
+        if self.error:
+            data["raw"] = self.raw[:1000]     # what the model actually answered
+        return data
 
     @property
     def summary(self) -> str:
@@ -66,34 +76,46 @@ def extract_context(passages: list[Passage], client) -> DocContext:
     text = opening_text(passages)
     if not text:
         return DocContext(error="no text found")
-    raw = client.chat(context_messages(text), json_mode=True, max_tokens=1500)
-    return parse_context(raw)
+    messages = context_messages(text)
+    ctx = parse_context(client.chat(messages, json_mode=True, max_tokens=MAX_ANSWER_TOKENS))
+    if ctx.error:
+        # Some models (seen with Fanar) return nothing in Ollama's JSON mode;
+        # ask once more without it and take the JSON out of the plain answer.
+        retry = parse_context(client.chat(messages, max_tokens=MAX_ANSWER_TOKENS))
+        if not retry.error:
+            return retry
+        ctx.raw = f"JSON mode: {ctx.raw!r}\nplain: {retry.raw!r}"
+    return ctx
 
 
 def parse_context(raw: str) -> DocContext:
-    ctx = DocContext(raw=raw)
+    ctx = DocContext(raw=raw or "")
     data = _load_json(raw)
     if not isinstance(data, dict):
         ctx.error = "context answer was not valid JSON"
         return ctx
-    for key in ("entity_en", "entity_ar", "period_en", "industry", "framework", "currency"):
+    for key in _FIELDS:
         value = data.get(key)
         if isinstance(value, str):
             setattr(ctx, key, value.strip())
-    if ctx.entity_ar and not has_arabic(ctx.entity_ar):
-        ctx.entity_ar = ""
-    seen = set()
-    for item in data.get("key_terms") or []:
-        if not isinstance(item, dict):
-            continue
-        en, ar = str(item.get("en", "")).strip(), str(item.get("ar", "")).strip()
-        # Terms are short phrases; sentences and anything with digits would let
-        # figures bypass the placeholders, so they are dropped.
-        if (en and has_arabic(ar) and clean_arabic_term(ar) and not re.search(r"[0-9٠-٩]", ar) and not re.search(r"\d", en)
-                and len(en.split()) <= MAX_TERM_WORDS and en.lower() not in seen):
-            seen.add(en.lower())
-            ctx.key_terms.append((en, ar))
+    ctx.entity_ar = _plausible_arabic_name(ctx.entity_ar, ctx.entity_en)
     return ctx
+
+
+_TASHKEEL = re.compile("[\u064b-\u065f\u0670]")       # Arabic vowel marks (tashkeel)
+_LEGAL_FORM = re.compile(r"^[^\s]*\.[^\s]*$")        # W.L.L. / ذ.م.م / ش.م.ب ...
+
+
+def _plausible_arabic_name(ar: str, en: str) -> str:
+    """The Arabic name without vowel marks, or "" if it cannot be the full name."""
+    ar = _TASHKEEL.sub("", ar or "").strip()
+    if not ar or not has_arabic(ar) or not clean_arabic_term(ar):
+        return ""
+    words = lambda text: [w for w in text.split() if not _LEGAL_FORM.match(w) and w != "&"]  # noqa: E731
+    ar_words, en_words = words(ar), words(en or "")
+    if not ar_words or len(ar_words) * 2 < len(en_words):       # only a legal form, or far too short
+        return ""
+    return ar
 
 
 def _load_json(raw: str):

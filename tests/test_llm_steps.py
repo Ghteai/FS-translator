@@ -5,9 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from fs_translator.context import parse_context
+from fs_translator.context import extract_context, parse_context
 from fs_translator.pipeline import translate_docx
 from fs_translator.prompts import translation_messages
+from fs_translator.segment import Passage
 from fs_translator.terms import TermTable
 from fs_translator.translators.llm import LLMTranslator, clean_output
 
@@ -23,20 +24,44 @@ class CleanOutputTest(unittest.TestCase):
 
 
 class ContextParseTest(unittest.TestCase):
-    def test_keeps_short_clean_terms_only(self):
+    def test_document_facts(self):
         raw = json.dumps({
             "entity_en": "ABC Holding PJSC", "entity_ar": "ايه بي سي القابضة ش.م.ع", "industry": "bank",
-            "key_terms": [
-                {"en": "Total assets", "ar": "مجموع الموجودات"},
-                {"en": "total assets", "ar": "إجمالي الموجودات"},                 # duplicate
-                {"en": "Profit amounted to AED 5 million", "ar": "بلغ الربح 5 ملايين"},  # digits
-                {"en": "IFRS", "ar": "IFRS"},                                     # no Arabic
-                {"en": "Notes", "ar": "إيضاحات"},
-            ],
+            "key_terms": [{"en": "Total assets", "ar": "مجموع الموجودات"}],     # no longer asked for: ignored
         }, ensure_ascii=False)
         ctx = parse_context(raw)
-        self.assertEqual(ctx.key_terms, [("Total assets", "مجموع الموجودات"), ("Notes", "إيضاحات")])
-        self.assertIn("ABC Holding PJSC", ctx.summary)
+        self.assertIn("Entity: ABC Holding PJSC", ctx.summary)
+        self.assertNotIn("ايه بي سي", ctx.summary)          # Arabic guess: report only, not in prompts
+        self.assertEqual(ctx.entity_ar, "ايه بي سي القابضة ش.م.ع")
+        self.assertNotIn("key_terms", ctx.as_dict())
+
+    def test_implausible_arabic_names_are_dropped(self):
+        def name(en, ar):
+            return parse_context(json.dumps({"entity_en": en, "entity_ar": ar}, ensure_ascii=False)).entity_ar
+        en = "FALCON BAY TRADING & LOGISTICS W.L.L."
+        self.assertEqual(name(en, "ذ.م.م"), "")                                   # only the legal form (Fanar)
+        self.assertEqual(name("ABC PJSC", "ABC PJSC"), "")                          # not Arabic
+        self.assertEqual(name(en, "فالكون باي للتجارة والخدمات اللوجستية ذ.م.م"),
+                         "فالكون باي للتجارة والخدمات اللوجستية ذ.م.م")
+        self.assertEqual(name(en, "فَالْكُون بَاي لِلتِّجَارَة"), "فالكون باي للتجارة")  # vowel marks removed
+
+    def test_failed_json_mode_is_retried_in_plain_mode(self):
+        class Client:
+            calls = []
+
+            def chat(self, messages, *, json_mode=False, max_tokens=1024):
+                self.calls.append(json_mode)
+                return "" if json_mode else 'Here: {"entity_en": "X LLC", "currency": "QAR"}'
+
+        client = Client()
+        p = Passage(id="d#1", part="d", paragraph=None, slots=[], source="X LLC annual report")
+        ctx = extract_context([p], client)
+        self.assertEqual(client.calls, [True, False])
+        self.assertEqual((ctx.entity_en, ctx.currency, ctx.error), ("X LLC", "QAR", ""))
+
+    def test_raw_answer_kept_when_it_fails(self):
+        ctx = parse_context("sorry, no JSON")
+        self.assertEqual(ctx.as_dict()["raw"], "sorry, no JSON")
 
     def test_json_wrapped_in_text(self):
         ctx = parse_context('Here it is: {"entity_en": "X LLC", "key_terms": []} done')
@@ -120,7 +145,7 @@ class PipelineLLMTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_context_once_terms_in_prompt_and_dedup(self):
+    def test_context_once_summary_in_prompts_and_dedup(self):
         client = ScriptedClient()
         report = translate_docx(self.sample, self.dir / "a.docx", LLMTranslator(client))
         self.assertEqual(client.contexts, 1)
@@ -128,7 +153,8 @@ class PipelineLLMTest(unittest.TestCase):
         texts = [t for t, _ in client.translations]
         self.assertEqual(texts.count("Cash and bank balances"), 1)
         prompt = next(u for t, u in client.translations if t == "Cash and bank balances")
-        self.assertIn("- Cash and bank balances = النقد والأرصدة لدى البنوك", prompt)
+        self.assertNotIn("النقد والأرصدة لدى البنوك", prompt)              # model-proposed terms ignored
+        self.assertEqual([t.origin for t in report.terms.all() if t.origin == "context"], [])
         self.assertEqual(report.summary()["schema_problems"], [])
         self.assertEqual(report.context.entity_en, "ABC Holding PJSC")
 

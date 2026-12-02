@@ -41,13 +41,11 @@ class ScriptTest(unittest.TestCase):
         self.assertFalse(table.add("financial statements", "ال报表", "context"))
         self.assertFalse(table.learn("Sara Sample", "سارة سامпл"))
 
-    def test_context_pass_drops_contaminated_terms(self):
-        raw = json.dumps({"key_terms": [
-            {"en": "financial statements", "ar": "ال报表"},
-            {"en": "cash and cash equivalents", "ar": "النقود والمقادير النقدية相当"},
-            {"en": "inventories", "ar": "المخزون"},
-        ]}, ensure_ascii=False)
-        self.assertEqual(parse_context(raw).key_terms, [("inventories", "المخزون")])
+    def test_context_pass_drops_contaminated_entity_name(self):
+        raw = json.dumps({"entity_en": "ABC PJSC", "entity_ar": "شركة اي بي سي 报表"}, ensure_ascii=False)
+        ctx = parse_context(raw)
+        self.assertEqual(ctx.entity_ar, "")
+        self.assertNotIn("Arabic:", ctx.summary)                 # not passed on to the prompts
 
 
 class TabAndNumberTest(unittest.TestCase):

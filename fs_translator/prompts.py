@@ -15,7 +15,7 @@ CONTEXT_USER = """Read the start of this financial statements document and retur
 - "industry": one of bank, insurance, investment, real estate, trading, manufacturing, services, other
 - "framework": the accounting framework, e.g. IFRS Accounting Standards
 - "currency": the presentation currency code, e.g. AED
-- "key_terms": a list of 15 to 30 objects {{"en": ..., "ar": ...}} with the recurring financial terms in this document (statement titles, line items, headings) and the standard Arabic used in audited financial statements in the GCC. Each term is a short noun phrase of at most 6 words, never a sentence, and contains no numbers or dates.
+Keep every value short. Use "" for anything not found.
 
 Document start:
 \"\"\"
@@ -94,11 +94,11 @@ def _user_block(text: str, terms: list[tuple[str, str]]) -> str:
 def summary_text(ctx: dict) -> str:
     """One compact paragraph of document facts for every passage prompt."""
     parts = []
+    # The model's own guess at the Arabic name is not passed on: it was misspelled
+    # in tests ("فلسون" for Falcon) and the translator then copied it everywhere,
+    # while the translator names the company correctly without the hint.
     if ctx.get("entity_en"):
-        name = ctx["entity_en"]
-        if ctx.get("entity_ar"):
-            name += f" (Arabic: {ctx['entity_ar']})"
-        parts.append(f"Entity: {name}")
+        parts.append(f"Entity: {ctx['entity_en']}")
     for key, label in (("period_en", "Period"), ("industry", "Industry"),
                        ("framework", "Framework"), ("currency", "Currency")):
         if ctx.get(key):

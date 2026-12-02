@@ -114,7 +114,7 @@ def translate_docx(
     arabic = getattr(translator, "target_arabic", True)
 
     # 1. Fixed terms: standard glossary first (it wins), then the document context
-    #    pass (summary for every prompt + key terms), then labels learned below.
+    #    pass (a summary of document facts for every prompt), then labels learned below.
     terms = TermTable()
     for en, ar in glossary or []:
         terms.add(en, ar, "glossary")
@@ -125,8 +125,6 @@ def translate_docx(
         except Exception as exc:              # translate without context rather than stop
             report.context = DocContext(error=f"context pass failed: {exc}")
         summary = report.context.summary
-        for en, ar in report.context.key_terms:
-            terms.add(en, ar, "context")
     report.terms = terms
 
     # 2. Lock numbers/dates. Identical locked texts are translated once, so
