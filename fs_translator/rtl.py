@@ -46,6 +46,11 @@ def apply_rtl_part(root: etree._Element, theme: dict[str, str] | None = None) ->
                 _keep_right_alignment(ppr)
         ppr = p.find(w("pPr"))
         if ppr is not None:
+            # The paragraph mark sets the height of empty lines and empty table
+            # cells; in a right-to-left paragraph Word sizes it with szCs.
+            mark = ppr.find(w("rPr"))
+            if mark is not None:
+                mirror_cs(mark, theme)
             frame = ppr.find(w("framePr"))
             if frame is not None and _mirror_attr(frame, "xAlign"):
                 stats["frames"] += 1
@@ -116,13 +121,19 @@ def mirror_cs_font(rpr, theme: dict[str, str] | None = None) -> None:
 
 
 def _latin_font(fonts, theme: dict[str, str]) -> str | None:
-    for attr in ("ascii", "hAnsi"):
-        if fonts.get(w(attr)):
-            return fonts.get(w(attr))
+    """The Latin font Word shows for this level. A theme font (asciiTheme) wins
+    over a fixed name (ascii) on the same element: Word keeps a stale fixed name
+    next to the theme reference, e.g. ascii="Arial" asciiTheme="minorHAnsi" shows
+    the theme's font (Times New Roman), not Arial."""
     for attr in ("asciiTheme", "hAnsiTheme"):
         slot = fonts.get(w(attr))
         if slot:
-            return theme.get("major" if slot.startswith("major") else "minor")
+            name = theme.get("major" if slot.startswith("major") else "minor")
+            if name:
+                return name
+    for attr in ("ascii", "hAnsi"):
+        if fonts.get(w(attr)):
+            return fonts.get(w(attr))
     return None
 
 

@@ -174,6 +174,32 @@ class RtlTest(unittest.TestCase):
         self.assertIsNone(rpr2.find(w("rFonts")))
         self.assertEqual(rpr2.find(w("szCs")).get(w("val")), "18")
 
+    def test_theme_font_wins_over_stale_fixed_name(self):
+        # Word shows the theme font (Times New Roman), not the leftover ascii="Arial".
+        root = body('<w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:asciiTheme="minorHAnsi" '
+                    'w:hAnsiTheme="minorHAnsi" w:cs="Arial"/></w:rPr><w:t>ربح</w:t></w:r></w:p>')
+        apply_rtl_run(root.find(".//" + w("r")), {"minor": "Times New Roman"})
+        self.assertEqual(root.find(".//" + w("rFonts")).get(w("cs")), "Times New Roman")
+
+    def test_unknown_theme_falls_back_to_fixed_name(self):
+        root = body('<w:p><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:asciiTheme="minorHAnsi"/></w:rPr>'
+                    '<w:t>ربح</w:t></w:r></w:p>')
+        apply_rtl_run(root.find(".//" + w("r")), {})                  # theme part missing
+        self.assertEqual(root.find(".//" + w("rFonts")).get(w("cs")), "Georgia")
+
+    def test_paragraph_mark_gets_complex_script_size(self):
+        # An empty line or empty cell in a right-to-left paragraph is sized by szCs.
+        root = body('<w:p><w:pPr><w:rPr><w:sz w:val="22"/></w:rPr></w:pPr></w:p>')
+        apply_rtl_part(root)
+        mark = root.find(f".//{w('pPr')}/{w('rPr')}")
+        self.assertEqual(mark.find(w("szCs")).get(w("val")), "22")
+
+    def test_preview_direct_font_beats_style_theme_font(self):
+        from fs_translator.preview import _merge
+        style = {"rFonts": {"asciiTheme": "minorHAnsi", "hAnsiTheme": "minorHAnsi"}}
+        direct = {"rFonts": {"ascii": "Arial", "hAnsi": "Arial"}}
+        self.assertEqual(_merge([style, direct])["rFonts"], {"ascii": "Arial", "hAnsi": "Arial"})
+
     def test_styles_mirror_their_own_fonts(self):
         styles = etree.fromstring(
             f'<w:styles xmlns:w="{W_NS}"><w:docDefaults><w:rPrDefault><w:rPr>'

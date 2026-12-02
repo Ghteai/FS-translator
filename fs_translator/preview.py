@@ -37,7 +37,8 @@ _HIGHLIGHT = {"darkYellow": "#808000", "darkGray": "#808080", "lightGray": "#D3D
 _ABJAD = "أبجدهوزحطيكلمنسعفصقرشتثخذضظغ"
 _ALPHA = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي"
 _PAGE = object()                       # marker: page break inside the flow
-_MERGED = {"rFonts", "ind", "spacing", "lang"}      # merged attribute by attribute
+_MERGED = {"ind", "spacing", "lang"}                # merged attribute by attribute
+_FONT_PAIRS = (("ascii", "asciiTheme"), ("hAnsi", "hAnsiTheme"), ("cs", "cstheme"), ("eastAsia", "eastAsiaTheme"))
 _BORDERED = {"pBdr", "tblBorders", "tcBorders", "tblCellMar", "tcMar"}
 
 
@@ -95,7 +96,17 @@ def _merge(layers) -> dict:
     out: dict = {}
     for layer in layers:
         for name, val in layer.items():
-            if name in _MERGED or name in _BORDERED or name == "numPr":
+            if name == "rFonts":
+                # A level that names a font replaces the inherited choice for that
+                # script entirely: a direct ascii="Arial" beats a style's asciiTheme.
+                merged = dict(out.get(name, {}))
+                for pair in _FONT_PAIRS:
+                    if any(k in val for k in pair):
+                        for k in pair:
+                            merged.pop(k, None)
+                merged.update(val)
+                out[name] = merged
+            elif name in _MERGED or name in _BORDERED or name == "numPr":
                 merged = dict(out.get(name, {}))
                 merged.update(val)
                 out[name] = merged
@@ -310,12 +321,11 @@ class _Run:
         out = []
         fonts = p.get("rFonts", {})
         if arabic:
-            face = fonts.get("cs") or doc.theme.get(fonts.get("cstheme", ""), "")
+            face = doc.theme.get(fonts.get("cstheme", ""), "") or fonts.get("cs")
             size = p.get("szCs") or p.get("sz")
             bold, italic = _on(p, "bCs"), _on(p, "iCs")
         else:
-            face = fonts.get("ascii") or fonts.get("hAnsi") or doc.theme.get(
-                fonts.get("asciiTheme") or fonts.get("hAnsiTheme") or "", "")
+            face = doc.theme.get(fonts.get("asciiTheme") or fonts.get("hAnsiTheme") or "", "")                 or fonts.get("ascii") or fonts.get("hAnsi")
             size = p.get("sz")
             bold, italic = _on(p, "b"), _on(p, "i")
         if face:
