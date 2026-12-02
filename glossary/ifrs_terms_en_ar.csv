@@ -524,3 +524,540 @@ Commercial Companies Law,قانون الشركات التجارية,,regulators,
 Articles of Association,النظام الأساسي,,regulators,standard
 Memorandum of Association,عقد التأسيس,,regulators,standard
 Commercial registration certificate,شهادة السجل التجاري,,regulators,standard
+Consolidated statement of profit or loss,بيان الأرباح أو الخسائر الموحد,قائمة الربح أو الخسارة الموحدة,statements,standard
+Consolidated statement of comprehensive income,بيان الدخل الشامل الموحد,قائمة الدخل الشامل الموحدة,statements,standard
+Consolidated statement of profit or loss and other comprehensive income,بيان الأرباح أو الخسائر والدخل الشامل الآخر الموحد,قائمة الربح أو الخسارة والدخل الشامل الآخر الموحدة,statements,standard
+Consolidated statement of changes in equity,بيان التغيرات في حقوق الملكية الموحد,قائمة التغيرات في حقوق الملكية الموحدة,statements,standard
+Consolidated statement of cash flows,بيان التدفقات النقدية الموحد,قائمة التدفقات النقدية الموحدة,statements,standard
+Consolidated income statement,بيان الدخل الموحد,قائمة الدخل الموحدة,statements,standard
+Statement of income,بيان الدخل,قائمة الدخل,statements,standard
+Balance sheet,الميزانية العمومية,,statements,standard
+Notes to the consolidated financial statements,إيضاحات حول البيانات المالية الموحدة,إيضاحات حول القوائم المالية الموحدة,statements,standard
+Interim condensed consolidated financial statements,البيانات المالية المرحلية الموجزة الموحدة,القوائم المالية الأولية الموجزة الموحدة,statements,standard
+Interim condensed financial statements,البيانات المالية المرحلية الموجزة,القوائم المالية الأولية الموجزة,statements,standard
+Interim financial information,المعلومات المالية المرحلية,المعلومات المالية الأولية,statements,standard
+Chairman's report,تقرير رئيس مجلس الإدارة,,statements,standard
+Shari'a Supervisory Board report,تقرير هيئة الرقابة الشرعية,,statements,standard
+Corporate governance report,تقرير حوكمة الشركات,,statements,standard
+Annual report,التقرير السنوي,,statements,standard
+Management discussion and analysis,مناقشة وتحليل الإدارة,,statements,standard
+Supplementary information,معلومات إضافية,,statements,standard
+Restated,معدلة,,statements,review
+Audited,مدققة,مراجعة,statements,review
+Unaudited,غير مدققة,غير مراجعة,statements,review
+Other assets,موجودات أخرى,أصول أخرى,assets,standard
+Other current assets,موجودات متداولة أخرى,أصول متداولة أخرى,assets,standard
+Other non-current assets,موجودات غير متداولة أخرى,أصول غير متداولة أخرى,assets,standard
+Investments in associates,استثمارات في شركات زميلة,,assets,standard
+Investments in subsidiaries,استثمارات في شركات تابعة,,assets,standard
+Investment in joint ventures,استثمار في مشاريع مشتركة,,assets,standard
+Investments in joint ventures,استثمارات في مشاريع مشتركة,,assets,standard
+Biological assets,الموجودات الحيوية,الأصول الحيوية,assets,standard
+Properties under development,عقارات قيد التطوير,,assets,standard
+Development properties,عقارات قيد التطوير,,assets,review
+Investment properties under development,عقارات استثمارية قيد التطوير,,assets,standard
+Land held for development,أراضٍ محتفظ بها للتطوير,,assets,review
+Trading properties,عقارات للمتاجرة,,assets,review
+Assets classified as held for sale,الموجودات المصنفة كمحتفظ بها للبيع,الأصول المصنفة كمحتفظ بها للبيع,assets,standard
+Prepaid expenses,المصروفات المدفوعة مقدماً,,assets,standard
+Deferred costs,التكاليف المؤجلة,,assets,standard
+Accrued income,الإيرادات المستحقة,,assets,standard
+Unbilled revenue,الإيرادات غير المفوترة,,assets,standard
+Refundable deposits,تأمينات مستردة,,assets,review
+Accounts receivable,الذمم المدينة,,assets,standard
+Notes receivable,أوراق القبض,,assets,standard
+Loans to related parties,قروض لأطراف ذات علاقة,,assets,standard
+Raw materials,المواد الخام,,assets,standard
+Work in progress,أعمال قيد التنفيذ,,assets,standard
+Work-in-progress,أعمال قيد التنفيذ,,assets,standard
+Finished goods,البضاعة تامة الصنع,,assets,standard
+Spare parts,قطع الغيار,,assets,standard
+Goods in transit,بضاعة في الطريق,,assets,standard
+Consumables,المواد الاستهلاكية,,assets,standard
+Qualifying assets,الموجودات المؤهلة,الأصول المؤهلة,assets,standard
+Financial liabilities,المطلوبات المالية,الالتزامات المالية,liabilities,standard
+Financial liabilities at amortised cost,المطلوبات المالية بالتكلفة المطفأة,الالتزامات المالية بالتكلفة المطفأة,liabilities,standard
+Financial liabilities at fair value through profit or loss,المطلوبات المالية بالقيمة العادلة من خلال الربح أو الخسارة,الالتزامات المالية بالقيمة العادلة من خلال الربح أو الخسارة,liabilities,standard
+Other liabilities,مطلوبات أخرى,التزامات أخرى,liabilities,standard
+Other current liabilities,مطلوبات متداولة أخرى,التزامات متداولة أخرى,liabilities,standard
+Other non-current liabilities,مطلوبات غير متداولة أخرى,التزامات غير متداولة أخرى,liabilities,standard
+Liabilities directly associated with assets classified as held for sale,المطلوبات المرتبطة مباشرة بالموجودات المصنفة كمحتفظ بها للبيع,الالتزامات المرتبطة مباشرة بالأصول المصنفة كمحتفظ بها للبيع,liabilities,standard
+Accounts payable,الذمم الدائنة,,liabilities,standard
+Notes payable,أوراق الدفع,,liabilities,standard
+Loans from related parties,قروض من أطراف ذات علاقة,,liabilities,standard
+Loan from a related party,قرض من طرف ذي علاقة,,liabilities,standard
+Income received in advance,إيرادات مقبوضة مقدماً,,liabilities,standard
+Deferred revenue,الإيرادات المؤجلة,,liabilities,standard
+End of service benefits,مكافآت نهاية الخدمة,,liabilities,standard
+Post-employment benefits,منافع ما بعد انتهاء الخدمة,,liabilities,review
+Termination benefits,منافع إنهاء الخدمة,,liabilities,review
+Short-term employee benefits,منافع الموظفين قصيرة الأجل,,liabilities,standard
+Provision for annual leave,مخصص الإجازات السنوية,,liabilities,standard
+Provision for warranties,مخصص الضمانات,,liabilities,review
+Restructuring provision,مخصص إعادة الهيكلة,,liabilities,standard
+Provision for zakat,مخصص الزكاة,,liabilities,standard
+Revolving credit facility,تسهيل ائتماني متجدد,,liabilities,standard
+Syndicated loan,قرض مشترك,,liabilities,review
+Secured loans,قروض مضمونة,,liabilities,standard
+Unsecured loans,قروض غير مضمونة,,liabilities,standard
+Convertible bonds,السندات القابلة للتحويل,,liabilities,standard
+Financial covenants,التعهدات المالية,,liabilities,review
+Government grants,المنح الحكومية,,liabilities,standard
+Deferred government grants,المنح الحكومية المؤجلة,,liabilities,standard
+Financial guarantee contracts,عقود الضمانات المالية,,liabilities,standard
+Paid-up capital,رأس المال المدفوع,,equity,standard
+Additional paid-in capital,رأس المال الإضافي المدفوع,,equity,review
+Reserves,الاحتياطيات,,equity,standard
+Other reserves,احتياطيات أخرى,,equity,standard
+Voluntary reserve,الاحتياطي الاختياري,,equity,standard
+Merger reserve,احتياطي الدمج,,equity,review
+Share-based payment reserve,احتياطي المدفوعات على أساس الأسهم,,equity,standard
+Cumulative changes in fair value,التغيرات المتراكمة في القيمة العادلة,,equity,standard
+Bonus shares,أسهم المنحة,,equity,standard
+Rights issue,إصدار حقوق أولوية,,equity,review
+Perpetual sukuk,صكوك دائمة,,equity,standard
+Perpetual capital securities,أوراق رأس المال الدائمة,,equity,review
+Capital contribution,مساهمة رأسمالية,,equity,standard
+Shareholders' equity,حقوق المساهمين,,equity,standard
+Owners of the Company,مالكي الشركة,ملاك الشركة,equity,review
+Owners of the Parent,مالكي الشركة الأم,ملاك الشركة الأم,equity,review
+Profit attributable to owners of the Company,الربح العائد إلى مالكي الشركة,الربح العائد إلى ملاك الشركة,equity,standard
+Profit attributable to non-controlling interests,الربح العائد إلى الحصص غير المسيطرة,,equity,standard
+Acquisition of non-controlling interests,الاستحواذ على حصص غير مسيطرة,,equity,standard
+Share buy-back,إعادة شراء الأسهم,,equity,standard
+Purchase of treasury shares,شراء أسهم الخزينة,,equity,standard
+Transactions with owners,المعاملات مع المالكين,المعاملات مع الملاك,equity,standard
+Final dividend,توزيعات الأرباح النهائية,,equity,standard
+Interim dividend,توزيعات الأرباح المرحلية,توزيعات الأرباح الأولية,equity,standard
+Cash dividends,توزيعات أرباح نقدية,,equity,standard
+Dividends per share,توزيعات الأرباح للسهم الواحد,,equity,review
+Service revenue,إيرادات الخدمات,,profit or loss,standard
+Contract revenue,إيرادات العقود,,profit or loss,standard
+Commission income,إيرادات العمولات,,profit or loss,standard
+Management fees,أتعاب الإدارة,,profit or loss,standard
+Royalties,الإتاوات,,profit or loss,standard
+Gross loss,إجمالي الخسارة,مجمل الخسارة,profit or loss,standard
+Operating loss,الخسارة التشغيلية,,profit or loss,standard
+Operating income,الدخل التشغيلي,,profit or loss,standard
+Total operating income,مجموع الدخل التشغيلي,إجمالي الدخل التشغيلي,profit or loss,standard
+Net operating income,صافي الدخل التشغيلي,,profit or loss,standard
+Total operating expenses,مجموع المصروفات التشغيلية,إجمالي المصروفات التشغيلية,profit or loss,standard
+Other operating income,إيرادات تشغيلية أخرى,,profit or loss,standard
+Other operating expenses,مصروفات تشغيلية أخرى,,profit or loss,standard
+Other expenses,مصروفات أخرى,,profit or loss,standard
+Other gains and losses,أرباح وخسائر أخرى,,profit or loss,standard
+Administrative expenses,المصروفات الإدارية,,profit or loss,standard
+Selling expenses,مصروفات البيع,,profit or loss,standard
+Distribution costs,تكاليف التوزيع,,profit or loss,standard
+Marketing expenses,مصروفات التسويق,,profit or loss,standard
+Research and development,البحث والتطوير,,profit or loss,standard
+Depreciation and amortisation,الاستهلاك والإطفاء,,profit or loss,standard
+Depreciation of investment properties,استهلاك العقارات الاستثمارية,,profit or loss,standard
+Amortisation of intangible assets,إطفاء الموجودات غير الملموسة,إطفاء الأصول غير الملموسة,profit or loss,standard
+Impairment of goodwill,انخفاض قيمة الشهرة,الهبوط في قيمة الشهرة,profit or loss,review
+Impairment of property and equipment,انخفاض قيمة الممتلكات والمعدات,الهبوط في قيمة الممتلكات والمعدات,profit or loss,review
+Reversal of impairment loss,عكس خسارة انخفاض القيمة,عكس خسارة الهبوط في القيمة,profit or loss,review
+Net impairment loss on financial assets,صافي خسارة انخفاض قيمة الموجودات المالية,صافي خسارة الهبوط في قيمة الأصول المالية,profit or loss,review
+Provision for expected credit losses,مخصص الخسائر الائتمانية المتوقعة,,profit or loss,standard
+Write-down of inventories,تخفيض قيمة المخزون,,profit or loss,standard
+Change in fair value of investment properties,التغير في القيمة العادلة للعقارات الاستثمارية,,profit or loss,standard
+Unrealised gain,ربح غير محقق,,profit or loss,standard
+Unrealised loss,خسارة غير محققة,,profit or loss,standard
+Unrealized gain,ربح غير محقق,,profit or loss,standard
+Unrealized loss,خسارة غير محققة,,profit or loss,standard
+Realised gain,ربح محقق,,profit or loss,standard
+Gain on sale of investments,ربح من بيع استثمارات,,profit or loss,standard
+Share of results of associates,الحصة من نتائج الشركات الزميلة,,profit or loss,standard
+Share of loss of associates,الحصة من خسائر الشركات الزميلة,,profit or loss,standard
+Share of profit of joint ventures,الحصة من أرباح المشاريع المشتركة,,profit or loss,standard
+Share of other comprehensive income of associates,الحصة من الدخل الشامل الآخر للشركات الزميلة,,profit or loss,standard
+Board of directors' remuneration,مكافآت أعضاء مجلس الإدارة,,profit or loss,standard
+Board sitting fees,بدلات حضور جلسات مجلس الإدارة,,profit or loss,review
+Corporate social responsibility,المسؤولية الاجتماعية للشركات,,profit or loss,standard
+Donations,التبرعات,,profit or loss,standard
+Loss before tax,الخسارة قبل الضريبة,,profit or loss,standard
+Profit before income tax,الربح قبل ضريبة الدخل,,profit or loss,standard
+Profit after tax,الربح بعد الضريبة,,profit or loss,standard
+Net profit,صافي الربح,,profit or loss,standard
+Net loss,صافي الخسارة,,profit or loss,standard
+Net profit for the year,صافي ربح السنة,,profit or loss,standard
+Net loss for the year,صافي خسارة السنة,,profit or loss,standard
+Other comprehensive loss,الخسارة الشاملة الأخرى,,profit or loss,standard
+Total comprehensive loss for the year,مجموع الخسارة الشاملة للسنة,إجمالي الخسارة الشاملة للسنة,profit or loss,standard
+Continuing operations,العمليات المستمرة,,profit or loss,standard
+Discontinued operations,العمليات المتوقفة,,profit or loss,standard
+Profit from continuing operations,الربح من العمليات المستمرة,,profit or loss,standard
+Profit from discontinued operations,الربح من العمليات المتوقفة,,profit or loss,standard
+Foreign operations,العمليات الأجنبية,,profit or loss,standard
+Exchange differences on translation of foreign operations,فروق الصرف من تحويل العمليات الأجنبية,,profit or loss,review
+Government grant income,إيرادات المنح الحكومية,,profit or loss,standard
+Current tax,الضريبة الحالية,,tax,standard
+Deferred tax,الضريبة المؤجلة,,tax,standard
+Tax expense,مصروف الضريبة,,tax,standard
+Corporate tax,ضريبة الشركات,,tax,standard
+Corporate income tax,ضريبة دخل الشركات,,tax,standard
+Corporate Tax Law,قانون ضريبة الشركات,,tax,standard
+Effective tax rate,معدل الضريبة الفعلي,,tax,standard
+Tax losses carried forward,الخسائر الضريبية المرحلة,,tax,standard
+Withholding tax,ضريبة الاستقطاع,,tax,standard
+Excise tax,الضريبة الانتقائية,,tax,standard
+Input VAT,ضريبة القيمة المضافة على المدخلات,,tax,standard
+Output VAT,ضريبة القيمة المضافة على المخرجات,,tax,standard
+VAT recoverable,ضريبة القيمة المضافة القابلة للاسترداد,,tax,standard
+Pillar Two,الركيزة الثانية,,tax,review
+Pillar Two model rules,قواعد نموذج الركيزة الثانية,,tax,review
+Domestic Minimum Top-up Tax,الضريبة التكميلية المحلية الدنيا,,tax,review
+Global minimum tax,الحد الأدنى العالمي للضريبة,,tax,review
+Zakat base,الوعاء الزكوي,,tax,standard
+Zakat assessments,الربوط الزكوية,,tax,review
+Zakat and income tax,الزكاة وضريبة الدخل,,tax,standard
+Zakah,الزكاة,,tax,standard
+National Labour Support Tax,ضريبة دعم العمالة الوطنية,,tax,standard
+Kuwait Foundation for the Advancement of Sciences,مؤسسة الكويت للتقدم العلمي,,tax,standard
+Social insurance contributions,اشتراكات التأمينات الاجتماعية,,tax,standard
+Adjustments for,تعديلات لـ,,cash flows,review
+Working capital,رأس المال العامل,,cash flows,standard
+Operating profit before working capital changes,الربح التشغيلي قبل التغيرات في رأس المال العامل,,cash flows,standard
+Purchase of intangible assets,شراء موجودات غير ملموسة,شراء أصول غير ملموسة,cash flows,standard
+Purchase of investment properties,شراء عقارات استثمارية,,cash flows,standard
+Purchase of investments,شراء استثمارات,,cash flows,standard
+Proceeds from sale of investments,المتحصلات من بيع استثمارات,,cash flows,standard
+Proceeds from issue of shares,المتحصلات من إصدار أسهم,,cash flows,standard
+Proceeds from term loans,المتحصلات من القروض لأجل,,cash flows,standard
+Repayment of term loans,سداد القروض لأجل,,cash flows,standard
+Repayment of lease liabilities,سداد مطلوبات الإيجار,سداد التزامات الإيجار,cash flows,standard
+Interest received,الفوائد المقبوضة,,cash flows,standard
+Dividends received,توزيعات الأرباح المقبوضة,,cash flows,standard
+Finance costs paid,تكاليف التمويل المدفوعة,,cash flows,standard
+Taxes paid,الضرائب المدفوعة,,cash flows,standard
+Movement in term deposits,الحركة في الودائع لأجل,,cash flows,standard
+"Acquisition of a subsidiary, net of cash acquired",الاستحواذ على شركة تابعة، بالصافي من النقد المستحوذ عليه,,cash flows,review
+Effect of exchange rate changes on cash and cash equivalents,أثر التغيرات في أسعار الصرف على النقد وما في حكمه,,cash flows,standard
+Net change in cash and cash equivalents,صافي التغير في النقد وما في حكمه,,cash flows,standard
+Net cash flows from operating activities,صافي التدفقات النقدية من الأنشطة التشغيلية,,cash flows,standard
+Net cash flows used in operating activities,صافي التدفقات النقدية المستخدمة في الأنشطة التشغيلية,,cash flows,standard
+Net cash flows from investing activities,صافي التدفقات النقدية من الأنشطة الاستثمارية,,cash flows,standard
+Net cash flows used in investing activities,صافي التدفقات النقدية المستخدمة في الأنشطة الاستثمارية,,cash flows,standard
+Net cash flows from financing activities,صافي التدفقات النقدية من الأنشطة التمويلية,,cash flows,standard
+Net cash flows used in financing activities,صافي التدفقات النقدية المستخدمة في الأنشطة التمويلية,,cash flows,standard
+Net cash from investing activities,صافي النقد من الأنشطة الاستثمارية,,cash flows,standard
+Net cash from financing activities,صافي النقد من الأنشطة التمويلية,,cash flows,standard
+Basis of consolidation,أساس التوحيد,,concepts,standard
+Acquisition method,طريقة الاستحواذ,,concepts,standard
+Consideration transferred,المقابل المحول,,concepts,standard
+Contingent consideration,المقابل المحتمل,,concepts,standard
+Equity method,طريقة حقوق الملكية,,concepts,standard
+Significant influence,التأثير الجوهري,التأثير الهام,concepts,review
+Joint control,السيطرة المشتركة,,concepts,standard
+Joint operations,العمليات المشتركة,,concepts,standard
+Structured entities,المنشآت المهيكلة,,concepts,standard
+Exchange rates,أسعار الصرف,,concepts,standard
+Closing rate,سعر الإقفال,,concepts,standard
+Monetary items,البنود النقدية,,concepts,standard
+Non-monetary items,البنود غير النقدية,,concepts,standard
+Performance obligations,التزامات الأداء,,concepts,standard
+Performance obligation,التزام الأداء,,concepts,standard
+Transaction price,سعر المعاملة,,concepts,standard
+Variable consideration,المقابل المتغير,,concepts,standard
+Significant financing component,عنصر تمويل جوهري,,concepts,review
+Stand-alone selling price,سعر البيع المستقل,,concepts,standard
+Principal versus agent considerations,اعتبارات الأصيل مقابل الوكيل,,concepts,review
+Costs to obtain a contract,تكاليف الحصول على العقد,,concepts,standard
+Costs to fulfil a contract,تكاليف الوفاء بالعقد,,concepts,standard
+Input method,طريقة المدخلات,,concepts,standard
+Output method,طريقة المخرجات,,concepts,standard
+Lessee,المستأجر,,concepts,standard
+Lessor,المؤجر,,concepts,standard
+Finance lease,عقد الإيجار التمويلي,,concepts,standard
+Operating lease,عقد الإيجار التشغيلي,,concepts,standard
+Lease modification,تعديل عقد الإيجار,,concepts,standard
+Sale and leaseback,البيع وإعادة الاستئجار,,concepts,standard
+Extension options,خيارات التمديد,,concepts,standard
+Termination options,خيارات الإنهاء,,concepts,standard
+Variable lease payments,دفعات الإيجار المتغيرة,,concepts,standard
+Business model,نموذج الأعمال,,concepts,standard
+Solely payments of principal and interest,دفعات أصل المبلغ والفائدة فقط,,concepts,review
+Classification and measurement,التصنيف والقياس,,concepts,standard
+Initial recognition,الاعتراف المبدئي,الإثبات الأولي,concepts,review
+Subsequent measurement,القياس اللاحق,,concepts,standard
+Derecognition,إلغاء الاعتراف,التوقف عن الإثبات,concepts,review
+Modification of financial assets,تعديل الموجودات المالية,تعديل الأصول المالية,concepts,standard
+Equity instruments,أدوات حقوق الملكية,,concepts,standard
+Debt instruments,أدوات الدين,,concepts,standard
+Compound financial instruments,الأدوات المالية المركبة,,concepts,standard
+Hedge accounting,محاسبة التحوط,,concepts,standard
+Fair value hedge,تحوط القيمة العادلة,,concepts,standard
+Cash flow hedge,تحوط التدفقات النقدية,,concepts,standard
+Hedge effectiveness,فعالية التحوط,,concepts,standard
+Interest rate swaps,مقايضات أسعار الفائدة,,concepts,standard
+Forward foreign exchange contracts,عقود صرف العملات الأجنبية الآجلة,,concepts,standard
+Notional amount,المبلغ الاسمي,,concepts,standard
+Valuation techniques,أساليب التقييم,,concepts,standard
+Discounted cash flow,التدفقات النقدية المخصومة,,concepts,standard
+Discount rate,معدل الخصم,,concepts,standard
+Pre-tax discount rate,معدل الخصم قبل الضريبة,,concepts,standard
+Terminal growth rate,معدل النمو النهائي,,concepts,standard
+Market approach,منهج السوق,,concepts,standard
+Income approach,منهج الدخل,,concepts,standard
+Cost approach,منهج التكلفة,,concepts,standard
+Independent valuer,مقيّم مستقل,,concepts,standard
+Highest and best use,الاستخدام الأعلى والأفضل,,concepts,standard
+Impairment testing,اختبار انخفاض القيمة,اختبار الهبوط في القيمة,concepts,review
+Capitalisation of borrowing costs,رسملة تكاليف الاقتراض,,concepts,standard
+Actuarial valuation,التقييم الاكتواري,,concepts,standard
+Actuarial gains and losses,الأرباح والخسائر الاكتوارية,,concepts,standard
+Projected unit credit method,طريقة وحدة الائتمان المتوقعة,,concepts,standard
+Salary increase rate,معدل زيادة الرواتب,,concepts,standard
+Share-based payments,المدفوعات على أساس الأسهم,,concepts,standard
+Equity-settled,المسددة بأدوات حقوق الملكية,,concepts,standard
+Cash-settled,المسددة نقداً,,concepts,standard
+Vesting period,فترة الاستحقاق,,concepts,standard
+Dilutive potential ordinary shares,الأسهم العادية المحتملة المخففة,,concepts,review
+Reportable segments,القطاعات التي يتم إعداد التقارير عنها,,concepts,review
+Chief operating decision maker,صانع القرار التشغيلي الرئيسي,,concepts,standard
+Geographical information,المعلومات الجغرافية,,concepts,standard
+Prior period errors,أخطاء الفترات السابقة,,concepts,standard
+Disclosure of accounting policies,الإفصاح عن السياسات المحاسبية,,concepts,standard
+Definition of accounting estimates,تعريف التقديرات المحاسبية,,concepts,standard
+Climate-related risks,المخاطر المتعلقة بالمناخ,,concepts,standard
+Operational risk,المخاطر التشغيلية,,risk,standard
+Price risk,مخاطر الأسعار,,risk,standard
+Commodity price risk,مخاطر أسعار السلع,,risk,standard
+Profit rate risk,مخاطر معدل الربح,,risk,standard
+Reasonably possible change,التغير المحتمل بشكل معقول,,risk,standard
+Credit quality,الجودة الائتمانية,,risk,standard
+Credit rating,التصنيف الائتماني,,risk,standard
+Maturity analysis,تحليل الاستحقاق,,risk,standard
+On demand,عند الطلب,,risk,standard
+Within one year,خلال سنة واحدة,,risk,standard
+Gearing ratio,نسبة المديونية,,risk,standard
+Net debt,صافي الدين,,risk,standard
+Debt to equity ratio,نسبة الدين إلى حقوق الملكية,,risk,standard
+Forward-looking information,المعلومات المستقبلية,,risk,standard
+Macroeconomic scenarios,السيناريوهات الاقتصادية الكلية,,risk,standard
+Credit-impaired,منخفضة القيمة الائتمانية,,risk,standard
+Credit-impaired financial assets,الموجودات المالية منخفضة القيمة الائتمانية,الأصول المالية منخفضة القيمة الائتمانية,risk,standard
+Purchased or originated credit-impaired,مشتراة أو مستحدثة منخفضة القيمة الائتمانية,,risk,review
+Past due but not impaired,متأخرة السداد وغير منخفضة القيمة,,risk,review
+Non-performing loans,القروض غير العاملة,,risk,standard
+Amounts written off,المبالغ المشطوبة,,risk,standard
+Collateral held,الضمانات المحتفظ بها,,risk,standard
+Treasury bills,أذونات الخزينة,,banks,standard
+Government bonds,السندات الحكومية,,banks,standard
+Debt securities,سندات الدين,,banks,review
+Equity securities,أدوات حقوق الملكية,,banks,review
+Interbank placements,الإيداعات بين البنوك,,banks,standard
+Mandatory reserve deposits,ودائع الاحتياطي الإلزامي,,banks,standard
+Statutory deposit with the Central Bank,الوديعة الإلزامية لدى المصرف المركزي,,banks,review
+Current accounts,الحسابات الجارية,,banks,standard
+Savings accounts,حسابات التوفير,,banks,standard
+Time deposits,الودائع لأجل,,banks,standard
+Acceptances,القبولات,,banks,standard
+Credit-related commitments,الالتزامات المتعلقة بالائتمان,,banks,standard
+Undrawn commitments,الالتزامات غير المسحوبة,,banks,standard
+Fee and commission expense,مصروفات الرسوم والعمولات,,banks,standard
+Net trading income,صافي إيرادات المتاجرة,,banks,standard
+Risk-weighted assets,الموجودات المرجحة بالمخاطر,الأصول المرجحة بالمخاطر,banks,standard
+Liquidity coverage ratio,نسبة تغطية السيولة,,banks,standard
+Net stable funding ratio,نسبة صافي التمويل المستقر,,banks,standard
+Leverage ratio,نسبة الرافعة المالية,,banks,standard
+Cost to income ratio,نسبة التكلفة إلى الدخل,,banks,standard
+Loan to deposit ratio,نسبة القروض إلى الودائع,,banks,standard
+Interest rate benchmark reform,إصلاح مؤشرات أسعار الفائدة المرجعية,,banks,review
+Islamic financing assets,موجودات التمويل الإسلامي,أصول التمويل الإسلامي,islamic finance,standard
+Islamic financing,التمويل الإسلامي,,islamic finance,standard
+Murabaha,مرابحة,,islamic finance,standard
+Murabaha receivables,ذمم المرابحة المدينة,,islamic finance,review
+Murabaha payables,ذمم المرابحة الدائنة,,islamic finance,review
+Ijara,إجارة,,islamic finance,standard
+Ijarah,إجارة,,islamic finance,standard
+Ijara Muntahia Bittamleek,إجارة منتهية بالتمليك,,islamic finance,standard
+Ijarah Muntahia Bittamleek,إجارة منتهية بالتمليك,,islamic finance,standard
+Mudaraba,مضاربة,,islamic finance,standard
+Mudarabah,مضاربة,,islamic finance,standard
+Musharaka,مشاركة,,islamic finance,standard
+Musharakah,مشاركة,,islamic finance,standard
+Wakala,وكالة,,islamic finance,standard
+Wakalah,وكالة,,islamic finance,standard
+Istisna'a,استصناع,,islamic finance,standard
+Sukuk,صكوك,,islamic finance,standard
+Sukuk issued,صكوك مصدرة,,islamic finance,standard
+Investment in sukuk,استثمار في الصكوك,,islamic finance,standard
+Qard Hassan,قرض حسن,,islamic finance,standard
+Shari'a Supervisory Board,هيئة الرقابة الشرعية,,islamic finance,standard
+Sharia Supervisory Board,هيئة الرقابة الشرعية,,islamic finance,standard
+Shari'a compliant,متوافق مع أحكام الشريعة الإسلامية,,islamic finance,standard
+Sharia-compliant,متوافق مع أحكام الشريعة الإسلامية,,islamic finance,standard
+Equity of investment accountholders,حقوق أصحاب حسابات الاستثمار,,islamic finance,standard
+Unrestricted investment accounts,حسابات الاستثمار غير المقيدة,,islamic finance,standard
+Restricted investment accounts,حسابات الاستثمار المقيدة,,islamic finance,standard
+Profit equalisation reserve,احتياطي معادلة الأرباح,,islamic finance,standard
+Investment risk reserve,احتياطي مخاطر الاستثمار,,islamic finance,standard
+Return on equity of investment accountholders,العائد على حقوق أصحاب حسابات الاستثمار,,islamic finance,standard
+Earnings prohibited by Shari'a,الإيرادات غير المتوافقة مع أحكام الشريعة الإسلامية,,islamic finance,review
+Charity fund,صندوق الأعمال الخيرية,,islamic finance,review
+Accounting and Auditing Organization for Islamic Financial Institutions,هيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية,,islamic finance,standard
+Insurance contract liabilities,مطلوبات عقود التأمين,التزامات عقود التأمين,insurance,standard
+Insurance contract assets,موجودات عقود التأمين,أصول عقود التأمين,insurance,standard
+Reinsurance contract assets,موجودات عقود إعادة التأمين,أصول عقود إعادة التأمين,insurance,standard
+Reinsurance contract liabilities,مطلوبات عقود إعادة التأمين,التزامات عقود إعادة التأمين,insurance,standard
+Insurance revenue,إيرادات التأمين,,insurance,standard
+Insurance service expenses,مصروفات خدمات التأمين,,insurance,standard
+Insurance service result,نتيجة خدمات التأمين,,insurance,standard
+Net insurance finance expenses,صافي مصروفات تمويل التأمين,,insurance,review
+Contractual service margin,هامش الخدمة التعاقدية,,insurance,standard
+Risk adjustment for non-financial risk,تعديل المخاطر للمخاطر غير المالية,,insurance,review
+Liability for remaining coverage,الالتزام عن التغطية المتبقية,,insurance,standard
+Liability for incurred claims,الالتزام عن المطالبات المتكبدة,,insurance,standard
+Premium allocation approach,منهج تخصيص الأقساط,,insurance,review
+General measurement model,نموذج القياس العام,,insurance,standard
+Variable fee approach,منهج الرسوم المتغيرة,,insurance,standard
+Insurance acquisition cash flows,التدفقات النقدية لاقتناء التأمين,,insurance,review
+Gross written premiums,إجمالي الأقساط المكتتبة,,insurance,standard
+Claims incurred,المطالبات المتكبدة,,insurance,standard
+Onerous contracts,العقود المثقلة بالالتزامات,,insurance,review
+Takaful,التكافل,,insurance,standard
+Policyholders,حملة الوثائق,,insurance,standard
+Participants' fund,صندوق المشتركين,,insurance,review
+Appointed actuary,الخبير الاكتواري المعين,,insurance,standard
+Auditor's report,تقرير مدقق الحسابات,تقرير المراجع,audit report,standard
+Key audit matter,أمر التدقيق الرئيسي,أمر المراجعة الرئيسي,audit report,standard
+How our audit addressed the key audit matter,كيف تناول تدقيقنا أمر التدقيق الرئيسي,كيف تناولت مراجعتنا أمر المراجعة الرئيسي,audit report,review
+Other matter,أمر آخر,,audit report,standard
+Other matters,أمور أخرى,,audit report,standard
+Responsibilities of management and those charged with governance for the financial statements,مسؤوليات الإدارة والمكلفين بالحوكمة عن البيانات المالية,مسؤوليات الإدارة والمكلفين بالحوكمة عن القوائم المالية,audit report,standard
+Materiality,الأهمية النسبية,,audit report,standard
+Overall materiality,الأهمية النسبية الإجمالية,,audit report,standard
+Performance materiality,الأهمية النسبية للأداء,,audit report,review
+Audit approach,منهجية التدقيق,منهجية المراجعة,audit report,standard
+Scope of the audit,نطاق التدقيق,نطاق المراجعة,audit report,standard
+Unmodified opinion,رأي غير معدل,,audit report,standard
+Modified opinion,رأي معدل,,audit report,standard
+Independence,الاستقلالية,,audit report,standard
+International Ethics Standards Board for Accountants,مجلس المعايير الدولية لأخلاقيات المحاسبين,,audit report,standard
+Engagement partner,الشريك المسؤول عن عملية التدقيق,الشريك المسؤول عن ارتباط المراجعة,audit report,review
+Internal audit,التدقيق الداخلي,المراجعة الداخلية,audit report,standard
+External auditor,مدقق الحسابات الخارجي,المراجع الخارجي,audit report,standard
+Statutory auditor,مدقق الحسابات القانوني,المراجع النظامي,audit report,review
+Audit fees,أتعاب التدقيق,أتعاب المراجعة,audit report,standard
+Chartered accountants,محاسبون قانونيون,,audit report,standard
+Certified public accountant,محاسب قانوني,,audit report,standard
+Board member,عضو مجلس الإدارة,,governance,standard
+Member of the Board,عضو مجلس الإدارة,,governance,standard
+Executive committee,اللجنة التنفيذية,,governance,standard
+Nomination and remuneration committee,لجنة الترشيحات والمكافآت,,governance,standard
+Risk committee,لجنة المخاطر,,governance,standard
+Board secretary,أمين سر مجلس الإدارة,,governance,standard
+Company secretary,أمين سر الشركة,,governance,review
+General Manager,المدير العام,,governance,standard
+Deputy General Manager,نائب المدير العام,,governance,standard
+Chief Risk Officer,رئيس إدارة المخاطر,,governance,review
+Head of Internal Audit,رئيس التدقيق الداخلي,رئيس المراجعة الداخلية,governance,standard
+General Assembly,الجمعية العامة,,governance,standard
+Annual General Meeting,اجتماع الجمعية العامة السنوي,,governance,review
+Ordinary General Meeting,اجتماع الجمعية العامة العادية,,governance,standard
+Extraordinary General Meeting,اجتماع الجمعية العامة غير العادية,,governance,standard
+Executive management,الإدارة التنفيذية,,governance,standard
+Senior management,الإدارة العليا,,governance,standard
+Major shareholders,كبار المساهمين,,related parties,standard
+Entities under common control,منشآت خاضعة لسيطرة مشتركة,,related parties,standard
+Other related parties,أطراف أخرى ذات علاقة,,related parties,standard
+Affiliates,الشركات الشقيقة,,related parties,review
+Q.S.C.,ش.م.ق,,legal forms,review
+B.S.C. (Closed),ش.م.ب (مقفلة),,legal forms,standard
+K.S.C. (Closed),ش.م.ك (مقفلة),,legal forms,review
+Saudi Joint Stock Company,شركة مساهمة سعودية,,legal forms,standard
+Closed Joint Stock Company,شركة مساهمة مقفلة,,legal forms,standard
+Public Joint Stock Company,شركة مساهمة عامة,,legal forms,standard
+Private Joint Stock Company,شركة مساهمة خاصة,,legal forms,standard
+Limited Liability Company,شركة ذات مسؤولية محدودة,,legal forms,standard
+Single Person Company,شركة الشخص الواحد,,legal forms,standard
+Free Zone Establishment,مؤسسة منطقة حرة,,legal forms,standard
+Free Zone Company,شركة منطقة حرة,,legal forms,standard
+Holding company,شركة قابضة,,legal forms,standard
+Sole proprietorship,مؤسسة فردية,,legal forms,standard
+Qatar Central Bank,مصرف قطر المركزي,,regulators,standard
+Qatar Financial Markets Authority,هيئة قطر للأسواق المالية,,regulators,standard
+Qatar Financial Centre,مركز قطر للمال,,regulators,standard
+Qatar Financial Centre Regulatory Authority,هيئة تنظيم مركز قطر للمال,,regulators,standard
+Ministry of Commerce and Industry,وزارة التجارة والصناعة,,regulators,standard
+General Tax Authority,الهيئة العامة للضرائب,,regulators,standard
+Ministry of Finance,وزارة المالية,,regulators,standard
+Ministry of Economy,وزارة الاقتصاد,,regulators,standard
+Ministry of Commerce,وزارة التجارة,,regulators,standard
+Central Bank of Kuwait,بنك الكويت المركزي,,regulators,standard
+Capital Markets Authority,هيئة أسواق المال,,regulators,standard
+Central Bank of Oman,البنك المركزي العماني,,regulators,standard
+Financial Services Authority,هيئة الخدمات المالية,,regulators,standard
+Dubai Financial Services Authority,سلطة دبي للخدمات المالية,,regulators,standard
+Dubai International Financial Centre,مركز دبي المالي العالمي,,regulators,standard
+Abu Dhabi Global Market,سوق أبوظبي العالمي,,regulators,standard
+Financial Services Regulatory Authority,سلطة تنظيم الخدمات المالية,,regulators,standard
+Insurance Authority,هيئة التأمين,,regulators,standard
+Federal Decree-Law,مرسوم بقانون اتحادي,,regulators,standard
+Labour Market Regulatory Authority,هيئة تنظيم سوق العمل,,regulators,standard
+General Organization for Social Insurance,المؤسسة العامة للتأمينات الاجتماعية,,regulators,standard
+Saudi Arabian Monetary Authority,مؤسسة النقد العربي السعودي,,regulators,standard
+Companies Law,قانون الشركات,نظام الشركات,regulators,standard
+International Financial Reporting Standards as endorsed in the Kingdom of Saudi Arabia,المعايير الدولية لإعداد التقارير المالية المعتمدة في المملكة العربية السعودية,المعايير الدولية للتقرير المالي المعتمدة في المملكة العربية السعودية,regulators,standard
+Financial Instruments: Recognition and Measurement,الأدوات المالية: الاعتراف والقياس,الأدوات المالية: الإثبات والقياس,standard titles,standard
+Agriculture,الزراعة,,standard titles,standard
+Exploration for and Evaluation of Mineral Resources,التنقيب عن الموارد المعدنية وتقييمها,,standard titles,standard
+Regulatory Deferral Accounts,الحسابات التنظيمية المؤجلة,,standard titles,standard
+Financial Reporting in Hyperinflationary Economies,التقارير المالية في الاقتصادات ذات التضخم المرتفع,التقرير المالي في الاقتصادات ذات التضخم المرتفع,standard titles,review
+Accounting and Reporting by Retirement Benefit Plans,المحاسبة والتقرير عن خطط منافع التقاعد,,standard titles,review
+Subsidiaries without Public Accountability: Disclosures,الشركات التابعة التي لا تخضع للمساءلة العامة: الإفصاحات,,standard titles,review
+Conceptual Framework for Financial Reporting,الإطار المفاهيمي لإعداد التقارير المالية,الإطار المفاهيمي للتقرير المالي,standard titles,standard
+IFRS Interpretations Committee,لجنة تفسيرات المعايير الدولية لإعداد التقارير المالية,لجنة تفسيرات المعايير الدولية للتقرير المالي,standard titles,standard
+IFRS for SMEs,المعيار الدولي لإعداد التقارير المالية للمنشآت الصغيرة والمتوسطة,المعيار الدولي للتقرير المالي للمنشآت الصغيرة ومتوسطة الحجم,standard titles,review
+Lack of Exchangeability,عدم قابلية التبادل,,standard titles,review
+Classification of Liabilities as Current or Non-current,تصنيف المطلوبات كمتداولة أو غير متداولة,تصنيف الالتزامات كمتداولة أو غير متداولة,standard titles,standard
+Non-current Liabilities with Covenants,المطلوبات غير المتداولة المقترنة بتعهدات,الالتزامات غير المتداولة المقترنة بتعهدات,standard titles,review
+Supplier Finance Arrangements,ترتيبات تمويل الموردين,,standard titles,standard
+Lease Liability in a Sale and Leaseback,التزام الإيجار في معاملة البيع وإعادة الاستئجار,,standard titles,review
+Amendments to the Classification and Measurement of Financial Instruments,تعديلات على تصنيف وقياس الأدوات المالية,,standard titles,review
+Annual Improvements,التحسينات السنوية,,standard titles,review
+IFRS Sustainability Disclosure Standards,المعايير الدولية للإفصاح عن الاستدامة,,standard titles,review
+Sharjah,الشارقة,,places,standard
+Ajman,عجمان,,places,standard
+Ras Al Khaimah,رأس الخيمة,,places,standard
+Fujairah,الفجيرة,,places,standard
+Umm Al Quwain,أم القيوين,,places,standard
+Al Ain,العين,,places,standard
+Jeddah,جدة,,places,standard
+Dammam,الدمام,,places,standard
+Al Khobar,الخبر,,places,standard
+Makkah,مكة المكرمة,,places,standard
+Madinah,المدينة المنورة,,places,standard
+Kuwait City,مدينة الكويت,,places,standard
+Muharraq,المحرق,,places,standard
+Riffa,الرفاع,,places,standard
+Lusail,لوسيل,,places,standard
+Al Wakrah,الوكرة,,places,standard
+Salalah,صلالة,,places,standard
+Sohar,صحار,,places,standard
+Gulf Cooperation Council,مجلس التعاون لدول الخليج العربية,,places,standard
+GCC,دول مجلس التعاون الخليجي,,places,standard
+Middle East,الشرق الأوسط,,places,standard
+Egypt,مصر,,places,standard
+Jordan,الأردن,,places,standard
+Iraq,العراق,,places,standard
+India,الهند,,places,standard
+United Kingdom,المملكة المتحدة,,places,standard
+United States of America,الولايات المتحدة الأمريكية,,places,standard
+Qatari Riyal,ريال قطري,,currencies,standard
+Qatari Riyals,ريال قطري,,currencies,standard
+Kuwaiti Dinar,دينار كويتي,,currencies,standard
+Kuwaiti Dinars,دينار كويتي,,currencies,standard
+Omani Rial,ريال عماني,,currencies,standard
+Omani Rials,ريال عماني,,currencies,standard
+Bahraini Dinars,دينار بحريني,,currencies,standard
+Saudi Riyals,ريال سعودي,,currencies,standard
+UAE Dirhams,درهم إماراتي,,currencies,standard
+US Dollars,دولار أمريكي,,currencies,standard
+Euro,يورو,,currencies,standard
+EUR,يورو,,currencies,standard
+Pound Sterling,جنيه إسترليني,,currencies,standard
+GBP,جنيه إسترليني,,currencies,standard
+Egyptian Pound,جنيه مصري,,currencies,standard
+Indian Rupee,روبية هندية,,currencies,standard

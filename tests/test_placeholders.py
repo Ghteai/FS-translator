@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from fs_translator.pipeline import translate_docx
-from fs_translator.placeholders import lock, restore
+from fs_translator.placeholders import lock, repair, restore
 from fs_translator.textrules import is_translatable
 
 import make_sample
@@ -11,6 +11,40 @@ import make_sample
 
 def locked_values(text):
     return list(lock(text).values.values())
+
+
+class RepairTest(unittest.TestCase):
+    """Placement is a best effort; what is guaranteed is: every number exactly once, and a flag."""
+    def fix(self, source, answer):
+        lk = lock(source)
+        raw, notes = repair(answer, lk)
+        return restore(raw, lk)[0], notes
+
+    def test_clean_answer_is_untouched(self):
+        self.assertEqual(self.fix("Paid 1,000 in 2025", "دفع ⟦N1⟧ في ⟦N2⟧"), ("دفع 1,000 في 2025", []))
+
+    def test_missing_leading_number_goes_back_to_the_start(self):
+        text, notes = self.fix("<b1>3. Income tax.</b1>", "<b1>.ضريبة الدخل.</b1>")
+        self.assertEqual(text, "<b1>3.ضريبة الدخل.</b1>")
+        self.assertEqual(len(notes), 1)
+        self.assertIn("'3'", notes[0])
+
+    def test_missing_middle_number_is_put_back_next_to_a_neighbour(self):
+        text, notes = self.fix("Tax of 10% under Law No. 24 of 2018 as amended", "ضريبة بموجب القانون رقم ⟦N2⟧ لسنة ⟦N3⟧ وتعديلاته")
+        self.assertEqual([text.count(v) for v in ("10%", "24", "2018")], [1, 1, 1])
+        self.assertIn("10% 24", text)                  # placed beside the number that followed it
+        self.assertEqual(len(notes), 1)
+        self.assertIn("check where it sits", notes[0])
+
+    def test_missing_trailing_number_goes_to_the_end(self):
+        text, _ = self.fix("Total assets 1,234", "مجموع الموجودات.")
+        self.assertEqual(text, "مجموع الموجودات 1,234.")
+
+    def test_invented_duplicated_and_damaged_placeholders_are_removed(self):
+        text, notes = self.fix("Paid 1,000", "دفع ⟦N1⟧ و ⟦N1⟧ و ⟦N7⟧ و ⟦N")
+        self.assertEqual(text.count("1,000"), 1)
+        self.assertNotIn("⟦", text)
+        self.assertEqual(len(notes), 3)
 
 
 class LockTest(unittest.TestCase):
@@ -136,8 +170,8 @@ class PipelineTest(unittest.TestCase):
     def test_dropped_numbers_are_flagged(self):
         report = translate_docx(self.sample, Path(self.tmp.name) / "bad.docx", DroppingTranslator())
         flagged = [p for p in report.passages if p.issues]
-        self.assertTrue(any("missing number '1,234'" in i for p in flagged for i in p.issues))
-        self.assertTrue(any("missing date '31 December 2025'" in i for p in flagged for i in p.issues))
+        self.assertTrue(any("number '1,234' was missing" in i for p in flagged for i in p.issues))
+        self.assertTrue(any("date '31 December 2025' was missing" in i for p in flagged for i in p.issues))
 
 
 if __name__ == "__main__":

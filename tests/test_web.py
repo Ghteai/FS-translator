@@ -43,6 +43,18 @@ class WebTest(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertTrue(r.content.startswith(b"PK"))           # a zip, i.e. a .docx
 
+    def test_preview_of_result_and_original(self):
+        job = self._run_job()
+        ar = self.client.get(f"/api/jobs/{job['id']}/preview?doc=ar")
+        self.assertEqual(ar.status_code, 200)
+        self.assertIn("default-src 'none'", ar.headers["content-security-policy"])
+        self.assertIn('class="page"', ar.text)
+        self.assertIn('dir="rtl"', ar.text)
+        self.assertNotIn("<script", ar.text)
+        en = self.client.get(f"/api/jobs/{job['id']}/preview?doc=en")
+        self.assertEqual(en.status_code, 200)
+        self.assertNotIn('dir="rtl"', en.text)
+
     def test_finished_job_survives_restart(self):
         job = self._run_job()
         web._jobs.clear()                                       # what a restart does

@@ -41,27 +41,37 @@ class Piece:
 
 def plan(locked: Locked) -> list[Piece]:
     pieces: list[Piece] = []
-    text = locked.text
-
-    m = _NUM_PREFIX.match(text)
-    if m and _has_letters(m.group(4)):
-        value = locked.values.get(m.group(1), "")
-        if _SECTION_NUMBER.match(value) and (m.group(2) or "." in value):
-            pieces.append(Piece(m.group(1) + m.group(2) + m.group(3), False))
-            text = m.group(4)
+    prefix, text = _number_prefix(locked.text, locked)
+    if prefix:
+        pieces.append(prefix)
 
     h = _HEADING_SEP.match(text) or _HEADING_PUNCT.match(text)
     if h and _has_letters(h.group(2)) and _has_letters(h.group(4)) and len(h.group(2).split()) <= MAX_HEADING_WORDS:
         tag = h.group(1)
+        # The section number may sit inside the heading's formatting:
+        # "<b1>⟦N1⟧. Income tax</b1> Tax is ..." (source "<b1>3. Income tax</b1> ...").
+        inner_prefix, heading = _number_prefix(h.group(2).strip(), locked)
+        pieces.append(Piece(f"<{tag}>", False))
+        if inner_prefix:
+            pieces.append(inner_prefix)
         pieces += [
-            Piece(f"<{tag}>", False),
-            Piece(h.group(2).strip(), True),
+            Piece(heading, True),
             Piece(f"</{tag}>{h.group(3)}", False),
             Piece(h.group(4), True),
         ]
     else:
         pieces.append(Piece(text, True))
     return pieces
+
+
+def _number_prefix(text: str, locked: Locked) -> tuple[Piece | None, str]:
+    """Split a leading section number ("⟦N1⟧. Heading") off as a piece kept in code."""
+    m = _NUM_PREFIX.match(text)
+    if m and _has_letters(m.group(4)):
+        value = locked.values.get(m.group(1), "")
+        if _SECTION_NUMBER.match(value) and (m.group(2) or "." in value):
+            return Piece(m.group(1) + m.group(2) + m.group(3), False), m.group(4)
+    return None, text
 
 
 def sub_locked(locked: Locked, text: str) -> Locked:

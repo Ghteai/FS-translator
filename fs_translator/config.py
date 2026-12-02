@@ -13,5 +13,6 @@ FS_GLOSSARY = os.environ.get(
     "FS_GLOSSARY", str(Path(__file__).resolve().parents[1] / "glossary" / "ifrs_terms_en_ar.csv"))
 FS_TERMS_VARIANT = os.environ.get("FS_TERMS_VARIANT", "gcc")
 
-# Font for Arabic (complex-script) text written into the .docx.
-CS_FONT = os.environ.get("FS_CS_FONT", "Arial")
+# Font for Arabic (complex-script) text. Empty (default) = keep the source's own
+# font; set e.g. FS_CS_FONT=Arial to force one font for all Arabic text.
+CS_FONT = os.environ.get("FS_CS_FONT", "")
