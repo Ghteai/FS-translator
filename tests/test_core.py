@@ -145,7 +145,44 @@ class WritebackTest(unittest.TestCase):
         self.assertEqual("".join(texts(root)), "ربح السنة المنتهية")
 
 
+class ForcedArabicFontTest(unittest.TestCase):
+    """Default: every Arabic run and style uses one font (Times New Roman)."""
+
+    def test_default_font_is_times_new_roman(self):
+        import fs_translator.config as config
+        self.assertEqual(config.CS_FONT, "Times New Roman")
+
+    def test_arabic_gets_the_forced_font_but_keeps_its_size(self):
+        root = body('<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:cstheme="minorBidi"/><w:b/>'
+                    '<w:sz w:val="22"/></w:rPr><w:t>ربح</w:t></w:r>'
+                    '<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t>نص</w:t></w:r></w:p>')
+        apply_rtl_part(root, {"minor": "Calibri"})
+        for r in root.findall(".//" + w("r")):
+            fonts = r.find(f"{w('rPr')}/{w('rFonts')}")
+            self.assertEqual(fonts.get(w("cs")), "Times New Roman")
+            self.assertIsNone(fonts.get(w("cstheme")))
+        sizes = [r.find(f"{w('rPr')}/{w('szCs')}").get(w("val")) for r in root.findall(".//" + w("r"))]
+        self.assertEqual(sizes, ["22", "18"])
+        self.assertEqual(order_problems(root), [])
+
+    def test_styles_and_defaults_get_the_forced_font(self):
+        styles = etree.fromstring(
+            f'<w:styles xmlns:w="{W_NS}"><w:docDefaults><w:rPrDefault><w:rPr>'
+            '<w:rFonts w:asciiTheme="minorHAnsi" w:cstheme="minorBidi"/></w:rPr></w:rPrDefault></w:docDefaults>'
+            '<w:style w:type="paragraph" w:styleId="H"><w:rPr><w:rFonts w:ascii="Arial"/></w:rPr></w:style></w:styles>')
+        apply_rtl_styles(styles, {"minor": "Calibri"})
+        self.assertEqual({f.get(w("cs")) for f in styles.iter(w("rFonts"))}, {"Times New Roman"})
+
+
 class RtlTest(unittest.TestCase):
+    """FS_CS_FONT=source: the Arabic font follows the source's own font at each level."""
+
+    def setUp(self):
+        from unittest import mock
+        patcher = mock.patch("fs_translator.rtl.CS_FONT", "")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_run_gets_complex_script_formatting(self):
         root = body('<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:cstheme="minorBidi"/><w:b/><w:sz w:val="22"/>'
                     '</w:rPr><w:t>ربح</w:t></w:r></w:p>')

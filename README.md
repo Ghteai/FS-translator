@@ -41,6 +41,13 @@ preview), and download the Arabic .docx. The preview (`fs_translator/preview.py`
 reference for exact page layout. Runs on this machine only; loads nothing from the internet.
 Jobs are kept under `output/web/<job id>/` (input, Arabic .docx, report.json).
 
+## Arabic font
+
+All Arabic text is set in **Times New Roman** by default; sizes, bold and italic follow the
+source. English words and numbers keep the source font. Set `FS_CS_FONT` before starting the
+app to change it: `FS_CS_FONT=Arial` for another font, `FS_CS_FONT=source` to keep each
+document's own font.
+
 ## Standard IFRS terminology
 
 [glossary/ifrs_terms_en_ar.csv](glossary/ifrs_terms_en_ar.csv): about 1,060 English to Arabic terms

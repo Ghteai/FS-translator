@@ -4,8 +4,9 @@
 - runs containing Arabic: w:rtl, w:lang/@w:bidi, and the complex-script twins of
   font/bold/italic/size (Word formats Arabic with rFonts@cs, bCs, iCs, szCs, not
   with the Latin ones, so without this Arabic text ignores the source formatting)
-- the complex-script font is the source's own Latin font at the same level (run,
-  style, defaults), theme fonts resolved to their names; FS_CS_FONT overrides it
+- the complex-script font is FS_CS_FONT (default Times New Roman) everywhere; with
+  FS_CS_FONT=source it is the source's own Latin font at the same level (run,
+  style, defaults), theme fonts resolved to their names
 - tables: w:bidiVisual (mirrors column order); floating table position mirrored
 - frames (w:framePr) and section (w:sectPr/w:bidi) mirrored
 - styles.xml: same complex-script mirroring on every style

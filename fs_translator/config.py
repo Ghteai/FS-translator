@@ -13,6 +13,9 @@ FS_GLOSSARY = os.environ.get(
     "FS_GLOSSARY", str(Path(__file__).resolve().parents[1] / "glossary" / "ifrs_terms_en_ar.csv"))
 FS_TERMS_VARIANT = os.environ.get("FS_TERMS_VARIANT", "gcc")
 
-# Font for Arabic (complex-script) text. Empty (default) = keep the source's own
-# font; set e.g. FS_CS_FONT=Arial to force one font for all Arabic text.
-CS_FONT = os.environ.get("FS_CS_FONT", "")
+# Font for all Arabic (complex-script) text. Default Times New Roman (house choice:
+# predictable output, proper Arabic letters). FS_CS_FONT=Arial etc. picks another
+# font; FS_CS_FONT=source keeps each document's own font instead. Only the font
+# name is forced: sizes, bold and italic always follow the source.
+_cs_font = os.environ.get("FS_CS_FONT", "Times New Roman").strip()
+CS_FONT = "" if _cs_font.lower() in ("", "source") else _cs_font
